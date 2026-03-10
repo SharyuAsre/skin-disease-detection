@@ -1,0 +1,13 @@
+venv/
+venv310/
+__pycache__/
+*.pyc
+.env
+models/
+uploads/
+*.jpg
+*.jpeg
+*.png
+*.h5
+*.keras
+*.pkl
