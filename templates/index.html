@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkinScan AI</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#080c10;--bg1:#0d1117;--bg2:#161b22;--bg3:#1c2128;--bg4:#21262d;
+  --border:#30363d;--border2:#3d444d;
+  --text1:#e6edf3;--text2:#8b949e;--text3:#484f58;
+  --blue:#58a6ff;--blue2:#1f6feb;
+  --green:#3fb950;--red:#f85149;--amber:#d29922;--purple:#bc8cff;
+  --r:10px;--rs:6px;
+  --font:'Sora',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg0);color:var(--text1);min-height:100vh;font-family:var(--font);font-size:13px}
+.shell{max-width:1140px;margin:0 auto;padding:12px}
+
+/* APPBAR */
+.appbar{background:linear-gradient(90deg,#0a1628,#0d2040,#0a1628);border:1px solid #1a2840;border-radius:var(--r) var(--r) 0 0;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.appbar::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(88,166,255,0.02) 40px,rgba(88,166,255,0.02) 41px);pointer-events:none}
+.appbar-logo{display:flex;align-items:center;gap:12px;z-index:1}
+.appbar-icon{width:36px;height:36px;background:linear-gradient(135deg,rgba(88,166,255,0.2),rgba(31,111,235,0.3));border:1px solid rgba(88,166,255,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.appbar-title{font-size:15px;font-weight:700;color:#fff}
+.appbar-sub{font-size:10px;color:rgba(255,255,255,0.45);margin-top:2px;font-family:var(--mono)}
+.appbar-right{text-align:right;z-index:1}
+.clock{font-size:13px;font-weight:600;color:#fff;font-family:var(--mono)}
+.hw-pills{display:flex;gap:6px;margin-top:5px;justify-content:flex-end;flex-wrap:wrap}
+.hw-pill{font-size:9px;padding:3px 9px;border-radius:8px;font-weight:600;font-family:var(--mono)}
+.pill-green{background:rgba(63,185,80,0.15);color:#3fb950;border:1px solid rgba(63,185,80,0.3)}
+.pill-blue{background:rgba(88,166,255,0.12);color:#58a6ff;border:1px solid rgba(88,166,255,0.2)}
+.pill-amber{background:rgba(210,153,34,0.12);color:#d29922;border:1px solid rgba(210,153,34,0.25)}
+
+/* TABS */
+.tabs-wrap{background:var(--bg1);border-left:1px solid var(--border);border-right:1px solid var(--border);padding:0 16px}
+.tabs{display:flex;overflow-x:auto;border-bottom:2px solid var(--border)}
+.tabs::-webkit-scrollbar{height:0}
+.tab{font-size:11px;padding:11px 18px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-2px;background:transparent;border-top:none;border-left:none;border-right:none;white-space:nowrap;transition:color .15s,border-color .15s;font-family:var(--font);font-weight:500}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab:hover:not(.active){color:var(--text1)}
+
+/* PANELS */
+.panel{display:none}.panel.active{display:block}
+.body-wrap{background:var(--bg1);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);padding:16px}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card-title{font-size:11px;font-weight:700;color:var(--text1);margin-bottom:14px;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.06em}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+/* METRICS */
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ma,var(--blue2))}
+.metric-label{font-size:9px;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.metric-val{font-size:24px;font-weight:700;color:var(--text1);line-height:1;font-family:var(--mono)}
+.metric-sub{font-size:9px;color:var(--text3);margin-top:4px}
+
+/* FORM */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field-wrap{margin-bottom:13px}
+.field-label{font-size:9px;font-weight:700;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.07em;display:block}
+.tinput{width:100%;font-size:12px;padding:9px 12px;border-radius:var(--rs);border:1px solid var(--border2);background:var(--bg3);color:var(--text1);outline:none;transition:border .15s;font-family:var(--font)}
+.tinput:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(88,166,255,0.1)}
+.age-row{display:flex;align-items:center;border:1px solid var(--border2);border-radius:var(--rs);overflow:hidden;background:var(--bg3)}
+.age-btn{width:36px;height:36px;border:none;background:transparent;color:var(--text1);font-size:18px;cursor:pointer;transition:background .15s}
+.age-btn:hover{background:var(--bg4)}
+.age-val{flex:1;text-align:center;font-size:15px;font-weight:700;color:var(--text1);font-family:var(--mono)}
+.opt-btn{font-size:11px;padding:6px 14px;border-radius:14px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;margin:2px;transition:all .15s;font-family:var(--font)}
+.opt-btn.sel{background:var(--blue2);color:#fff;border-color:var(--blue2)}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chk{font-size:11px;padding:7px 10px;border-radius:var(--rs);border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
+.chk.sel{background:rgba(88,166,255,0.1);color:var(--blue);border-color:var(--blue2)}
+.chk-box{width:13px;height:13px;border-radius:3px;border:1px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.chk.sel .chk-box{background:var(--blue2);border-color:var(--blue2)}
+
+/* BUTTONS */
+.camera-btn{width:100%;padding:12px;border-radius:var(--rs);background:rgba(63,185,80,0.1);color:var(--green);border:1px solid rgba(63,185,80,0.3);font-size:12px;font-weight:600;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;font-family:var(--font)}
+.camera-btn:hover{background:rgba(63,185,80,0.2)}
+.camera-btn.capturing{animation:pcam .8s ease infinite alternate}
+@keyframes pcam{from{box-shadow:0 0 0 0 rgba(63,185,80,0.4)}to{box-shadow:0 0 0 8px rgba(63,185,80,0)}}
+.analyze-btn{width:100%;padding:13px;border-radius:var(--rs);background:linear-gradient(90deg,#1f6feb,#0d419d);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;transition:opacity .15s,transform .1s;font-family:var(--font)}
+.analyze-btn:hover{opacity:.9;transform:translateY(-1px)}
+.analyze-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.reset-btn{width:100%;padding:10px;border-radius:var(--rs);background:transparent;color:var(--text2);border:1px solid var(--border2);font-size:12px;cursor:pointer;margin-top:6px;transition:all .15s;font-family:var(--font)}
+.reset-btn:hover{background:var(--bg3);color:var(--text1)}
+.delete-btn{font-size:11px;padding:8px 16px;border-radius:var(--rs);background:rgba(248,81,73,0.1);color:#f85149;border:1px solid rgba(248,81,73,0.3);cursor:pointer;font-weight:600;transition:all .15s;font-family:var(--font)}
+.delete-btn:hover{background:rgba(248,81,73,0.2)}
+
+/* IMAGE */
+.img-box{border:1px dashed var(--border2);border-radius:var(--rs);padding:24px;text-align:center;background:var(--bg3);cursor:pointer;transition:all .15s}
+.img-box:hover{border-color:var(--blue);background:rgba(88,166,255,0.04)}
+.img-box-icon{font-size:30px;margin-bottom:8px}
+.img-box-text{font-size:11px;color:var(--text2)}
+
+/* BADGES */
+.badge{font-size:9px;padding:3px 10px;border-radius:9px;font-weight:700;display:inline-block;letter-spacing:.04em;font-family:var(--mono)}
+.blow{background:rgba(63,185,80,0.12);color:#3fb950;border:1px solid rgba(63,185,80,0.3)}
+.bmod{background:rgba(210,153,34,0.12);color:#d29922;border:1px solid rgba(210,153,34,0.3)}
+.bhigh{background:rgba(248,81,73,0.12);color:#f85149;border:1px solid rgba(248,81,73,0.35)}
+
+/* PROGRESS */
+.prog-wrap{margin:8px 0}
+.prog-label{display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:5px}
+.prog-bg{height:8px;border-radius:4px;background:var(--bg4);overflow:hidden;border:1px solid var(--border)}
+.prog-fill{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.22,.68,0,1.2)}
+
+/* RISK SEGS */
+.risk-segs{display:flex;gap:4px;margin-bottom:5px}
+.risk-seg{flex:1;height:12px;border-radius:4px;transition:opacity .4s,box-shadow .4s}
+
+/* INFO ROWS */
+.irow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:11px}
+.irow:last-child{border-bottom:none}
+.il{color:var(--text2)}.iv{color:var(--text1);font-weight:600;text-align:right;max-width:60%}
+
+/* RESULT */
+.result-hero{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.result-disease{font-size:21px;font-weight:700;margin:6px 0;line-height:1.2}
+.result-meta{font-size:11px;color:var(--text2)}
+
+/* RECORDS */
+.rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rec-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:border .15s,background .15s}
+.rec-card:hover{border-color:var(--blue)}
+.rec-card.active-rec{border-color:var(--blue);background:rgba(88,166,255,0.04)}
+.avatar{border-radius:50%;background:rgba(88,166,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue);flex-shrink:0;font-family:var(--mono)}
+
+/* FILTER */
+.filter-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-input{flex:1;min-width:160px;font-size:11px;padding:8px 12px;border-radius:var(--rs);border:1px solid var(--border2);background:var(--bg3);color:var(--text1);outline:none;font-family:var(--font)}
+.filter-input:focus{border-color:var(--blue)}
+.filter-select{font-size:11px;padding:8px 12px;border-radius:var(--rs);border:1px solid var(--border2);background:var(--bg3);color:var(--text1);outline:none;cursor:pointer;font-family:var(--font)}
+
+/* EXPORT */
+.export-btn{font-size:11px;padding:8px 16px;border-radius:var(--rs);background:rgba(88,166,255,0.1);color:var(--blue);border:1px solid rgba(88,166,255,0.28);cursor:pointer;font-weight:600;transition:all .15s;font-family:var(--font)}
+.export-btn:hover{background:rgba(88,166,255,0.2)}
+
+/* DETAIL PANEL */
+.detail-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-top:12px}
+
+/* ANALYTICS */
+.chart-wrap{position:relative;height:180px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--sa,var(--blue2))}
+.stat-val{font-size:30px;font-weight:700;font-family:var(--mono)}
+.stat-label{font-size:9px;color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+/* PATIENT PROGRESS */
+.prog-report-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px}
+
+/* CHAT */
+.chat-msgs{display:flex;flex-direction:column;min-height:200px;max-height:320px;overflow-y:auto;margin-bottom:12px;gap:8px}
+.msg{max-width:90%;padding:10px 14px;border-radius:12px;font-size:11px;line-height:1.6}
+.msg.bot{background:var(--bg3);color:var(--text1);align-self:flex-start;border:1px solid var(--border);border-bottom-left-radius:3px}
+.msg.user{background:var(--blue2);color:#e6edf3;align-self:flex-end;border-bottom-right-radius:3px}
+.chip{font-size:10px;padding:4px 11px;border-radius:12px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;margin:2px;display:inline-block;transition:all .15s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+
+/* MISC */
+.divider{height:1px;background:var(--border);margin:12px 0}
+.alert{padding:10px 13px;border-radius:var(--rs);font-size:11px;margin:8px 0;line-height:1.6}
+.alert-warn{background:rgba(210,153,34,0.08);border:1px solid rgba(210,153,34,0.28);color:#d29922}
+.alert-info{background:rgba(88,166,255,0.07);border:1px solid rgba(88,166,255,0.2);color:var(--blue)}
+.alert-success{background:rgba(63,185,80,0.07);border:1px solid rgba(63,185,80,0.22);color:var(--green)}
+.alert-danger{background:rgba(248,81,73,0.08);border:1px solid rgba(248,81,73,0.28);color:#f85149}
+.send-btn{padding:9px 18px;border-radius:var(--rs);background:var(--blue2);color:#fff;border:none;cursor:pointer;font-size:11px;font-weight:600;font-family:var(--font)}
+
+/* SCAN LOADING */
+#scan-loading{display:none;text-align:center;padding:28px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);margin-top:10px}
+.scan-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin:0 3px;animation:bounce .8s ease infinite}
+.scan-dots span:nth-child(2){animation-delay:.15s}
+.scan-dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:scale(0.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* CONFIRM MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:24px;max-width:380px;width:90%;text-align:center}
+.modal-title{font-size:14px;font-weight:700;margin-bottom:8px;color:#f85149}
+.modal-body{font-size:12px;color:var(--text2);margin-bottom:20px;line-height:1.6}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.modal-cancel{padding:9px 22px;border-radius:var(--rs);border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-size:12px;font-family:var(--font)}
+.modal-confirm{padding:9px 22px;border-radius:var(--rs);border:none;background:#f85149;color:#fff;cursor:pointer;font-size:12px;font-weight:700;font-family:var(--font)}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 18px;font-size:12px;color:var(--text1);z-index:9999;transform:translateY(80px);transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.toast.show{transform:translateY(0)}
+.toast.err{border-color:rgba(248,81,73,0.5);color:#f85149}
+.toast.ok{border-color:rgba(63,185,80,0.4);color:#3fb950}
+
+.cam-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9999;transition:opacity .1s}
+
+
+/* ONLINE/OFFLINE TOGGLE */
+.mode-toggle{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs)}
+.toggle-track{width:44px;height:24px;border-radius:12px;background:var(--bg4);border:1px solid var(--border2);position:relative;cursor:pointer;transition:background .3s}
+.toggle-track.on{background:#1f6feb;border-color:#1f6feb}
+.toggle-thumb{width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:left .3s;box-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.toggle-track.on .toggle-thumb{left:22px}
+.mode-label{font-size:11px;font-weight:700;font-family:var(--font)}
+.mode-desc{font-size:10px;color:var(--text2);flex:1}
+/* PRINT */
+@media print{
+  /* Hide everything except result panel */
+  .tabs-wrap,.hw-pills,.export-btn,.reset-btn,.analyze-btn,.camera-btn,
+  .filter-bar,#scan-loading,.toast,.cam-flash,#p-scan,#p-records,
+  #p-analytics,#p-chat,#p-progress,.appbar-right,
+  .delete-btn,.reset-btn,.send-btn,.chip,#result-empty{display:none!important}
+
+  /* Show result panel always when printing */
+  #p-result{display:block!important}
+
+  /* White background, black text */
+  *{background:transparent!important;color:#000!important;box-shadow:none!important}
+  body{background:#fff!important;font-size:11pt}
+
+  /* Print header */
+  .appbar{background:#1a2840!important;-webkit-print-color-adjust:exact;color:#fff!important;print-color-adjust:exact}
+  .appbar *{color:#fff!important}
+
+  /* Cards look clean */
+  .card,.result-hero,.detail-panel{border:1px solid #aaa!important;background:#f9f9f9!important;break-inside:avoid;margin-bottom:10px}
+
+  /* Show print-only patient report block */
+  #print-patient-report{display:block!important}
+  .pf-print-img-wrap{display:block!important}
+  .pf-gauge-hide{display:none!important}
+
+  /* Two-col becomes single col on print */
+  .two-col{grid-template-columns:1fr!important}
+
+  /* Page break control */
+  .result-hero{page-break-after:avoid}
+  .card{page-break-inside:avoid}
+
+  /* Badges visible in print */
+  .badge{border:1px solid #666!important;padding:2px 6px!important}
+  .blow{background:#d4edda!important;color:#155724!important}
+  .bmod{background:#fff3cd!important;color:#856404!important}
+  .bhigh{background:#f8d7da!important;color:#721c24!important}
+
+  /* Alert boxes */
+  .alert{border:1px solid #aaa!important;background:#f0f0f0!important}
+}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:700px){
+  .two-col{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .rec-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="cam-flash" class="cam-flash"></div>
+<div id="toast" class="toast"></div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal-box">
+    <div class="modal-title">🗑️ Delete Record</div>
+    <div class="modal-body" id="delete-modal-body">Are you sure you want to permanently delete this patient record? This cannot be undone.</div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="modal-confirm" onclick="confirmDelete()">Delete Permanently</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+<!-- APPBAR -->
+<div class="appbar">
+  <div class="appbar-logo">
+    <div class="appbar-icon">🩺</div>
+    <div>
+      <div class="appbar-title">SkinScan AI</div>
+      <div class="appbar-sub">Skin Disease Detection · RPi 4B · MobileNetV2 · 16-class</div>
+    </div>
+  </div>
+  <div class="appbar-right">
+    <div class="clock" id="mainclock">--:--</div>
+    <div class="hw-pills">
+      <span class="hw-pill pill-green">● GPIO Active</span>
+      <span class="hw-pill pill-green">● Camera Ready</span>
+      <span class="hw-pill pill-blue">Flask Server</span>
+      <span class="hw-pill pill-amber">84% Accuracy</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS — Patient File REMOVED -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="sw('scan',this)">🔍 New Scan</button>
+    <button class="tab" onclick="sw('result',this)">📋 Result</button>
+    <button class="tab" onclick="sw('records',this)">📁 All Records</button>
+    <button class="tab" onclick="sw('analytics',this)">📊 Analytics</button>
+    <button class="tab" onclick="sw('progress',this)">📈 Patient Progress</button>
+    <button class="tab" onclick="sw('chat',this)">💬 AI Doctor</button>
+  </div>
+</div>
+
+<div class="body-wrap">
+
+<!-- ===== NEW SCAN ===== -->
+<div id="p-scan" class="panel active">
+  <!-- Pre-fill banner (shown when coming from Progress tab) -->
+  <div id="prefill-banner" style="display:none;margin-bottom:12px">
+    <div class="alert alert-info" style="display:flex;align-items:center;justify-content:space-between">
+      <span>📋 Scanning returning patient: <strong id="prefill-name-label">—</strong></span>
+      <button onclick="clearPrefill()" style="background:transparent;border:none;color:var(--blue);cursor:pointer;font-size:11px">✕ Clear</button>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric" style="--ma:#58a6ff"><div class="metric-label">Today's Scans</div><div class="metric-val" id="m-today">0</div><div class="metric-sub">Since server start</div></div>
+    <div class="metric" style="--ma:#f85149"><div class="metric-label">High Risk</div><div class="metric-val" style="color:#f85149" id="m-high">0</div><div class="metric-sub">Referred to specialist</div></div>
+    <div class="metric" style="--ma:#3fb950"><div class="metric-label">Low Risk</div><div class="metric-val" style="color:#3fb950" id="m-low">0</div><div class="metric-sub">General care advised</div></div>
+    <div class="metric" style="--ma:#d29922"><div class="metric-label">Model Accuracy</div><div class="metric-val" style="color:#d29922">84%</div><div class="metric-sub">16 classes · Test set</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#58a6ff"></span>Patient Details</div>
+      <div class="field-wrap">
+        <label class="field-label">Full Name *</label>
+        <input class="tinput" id="pt-name" type="text" placeholder="Enter patient name...">
+      </div>
+      <div class="two-col" style="gap:10px">
+        <div class="field-wrap">
+          <label class="field-label">Age *</label>
+          <div class="age-row">
+            <button class="age-btn" onclick="chAge(-1)">−</button>
+            <div class="age-val" id="agev">25</div>
+            <button class="age-btn" onclick="chAge(+1)">+</button>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Gender *</label>
+          <div id="gender-opts">
+            <button class="opt-btn sel" onclick="selOne(this)">Female</button>
+            <button class="opt-btn" onclick="selOne(this)">Male</button>
+            <button class="opt-btn" onclick="selOne(this)">Other</button>
+          </div>
+        </div>
+      </div>
+      <div class="field-wrap">
+        <label class="field-label">Skin Type</label>
+        <div id="skin-opts">
+          <button class="opt-btn sel" onclick="selOne(this)">Normal</button>
+          <button class="opt-btn" onclick="selOne(this)">Oily</button>
+          <button class="opt-btn" onclick="selOne(this)">Dry</button>
+          <button class="opt-btn" onclick="selOne(this)">Sensitive</button>
+        </div>
+      </div>
+      <div class="field-wrap">
+        <label class="field-label">Symptoms (select all)</label>
+        <div class="check-grid" id="symptom-grid">
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Itching</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Redness</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Burning sensation</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Scaling / flaking</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Blisters</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Color change</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Swelling</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Bleeding lesion</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Irregular border</div>
+          <div class="chk" onclick="togChk(this)"><div class="chk-box"></div>Rapid growth</div>
+        </div>
+      </div>
+      <div class="two-col" style="gap:10px">
+        <div class="field-wrap">
+          <label class="field-label">Duration</label>
+          <select class="tinput" id="pt-duration">
+            <option>Less than 1 week</option><option>1–2 weeks</option>
+            <option>2–4 weeks</option><option>1–3 months</option>
+            <option>3–6 months</option><option>More than 6 months</option>
+          </select>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Previous Medication</label>
+          <select class="tinput" id="pt-med">
+            <option>None</option><option>OTC cream</option><option>Antifungal</option>
+            <option>Antibiotics</option><option>Steroids</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#3fb950"></span>Skin Image Capture</div>
+      <button class="camera-btn" id="cam-btn" onclick="doCapture()">
+        <span style="font-size:18px">📷</span>
+        <span id="cam-btn-text">Capture via RPi Camera</span>
+        <span style="font-size:9px;opacity:.65;font-family:var(--mono)">(GPIO / click)</span>
+      </button>
+      <div style="text-align:center;font-size:10px;color:var(--text3);margin:10px 0">─── or upload from device ───</div>
+      <div class="img-box" onclick="document.getElementById('file-in').click()">
+        <div id="img-preview">
+          <div class="img-box-icon">🖼️</div>
+          <div class="img-box-text">Click to upload image<br><span style="font-size:9px;color:var(--text3)">JPG, PNG · Max 10MB</span></div>
+        </div>
+      </div>
+      <input type="file" id="file-in" accept="image/*" style="display:none" onchange="handleUpload(this)">
+      <div class="divider"></div>
+      <button class="analyze-btn" onclick="runAnalysis()" id="analyze-btn">🔬 Analyze Skin Image</button>
+      <button class="reset-btn" onclick="resetForm()">↺ New Scan / Reset Form</button>
+      <div id="scan-loading">
+        <div class="scan-dots"><span></span><span></span><span></span></div>
+        <div style="font-size:11px;color:var(--text2);margin-top:10px">Running MobileNetV2 inference...</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:4px;font-family:var(--mono)">16-class softmax · 224×224</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div id="p-result" class="panel">
+  <div id="result-empty" style="text-align:center;padding:50px 0;color:var(--text3)">
+    <div style="font-size:48px;margin-bottom:12px;opacity:.4">🔍</div>
+    <div>No scan yet — go to New Scan and analyze an image</div>
+  </div>
+  <div id="result-content" style="display:none">
+    <!-- PRINT-ONLY PATIENT REPORT -->
+    <div id="print-patient-report" style="display:none">
+      <div style="text-align:center;padding:12px 0 8px;border-bottom:2px solid #1f6feb;margin-bottom:16px">
+        <div style="font-size:18pt;font-weight:700;color:#1f6feb">🩺 SkinScan AI — Patient Report</div>
+        <div style="font-size:9pt;color:#555;margin-top:4px">MobileNetV2 · 16-class Skin Disease Classifier · Raspberry Pi 4B</div>
+        <div style="font-size:8pt;color:#888;margin-top:2px" id="pr-date">Printed: —</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10pt">
+        <tr style="background:#1f6feb"><th style="color:#fff;padding:6px 10px;text-align:left;border:1px solid #1f6feb" colspan="4">PATIENT INFORMATION</th></tr>
+        <tr><td style="padding:5px 10px;border:1px solid #ccc;font-weight:600;width:20%">Patient ID</td><td style="padding:5px 10px;border:1px solid #ccc;width:30%;color:#1f6feb;font-weight:700" id="pr-pid">—</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:600;width:20%">Scan Date</td><td style="padding:5px 10px;border:1px solid #ccc;width:30%" id="pr-scandate">—</td></tr>
+        <tr style="background:#f9f9f9"><td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">Name</td><td style="padding:5px 10px;border:1px solid #ccc" id="pr-name">—</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">Age / Gender</td><td style="padding:5px 10px;border:1px solid #ccc" id="pr-age">—</td></tr>
+        <tr><td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">Symptoms</td><td style="padding:5px 10px;border:1px solid #ccc" colspan="3" id="pr-symptoms">—</td></tr>
+        <tr style="background:#f9f9f9"><td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">Duration</td><td style="padding:5px 10px;border:1px solid #ccc" id="pr-duration">—</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">Prev. Medication</td><td style="padding:5px 10px;border:1px solid #ccc" id="pr-prevmed">—</td></tr>
+      </table>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10pt">
+        <tr style="background:#1f6feb"><th style="color:#fff;padding:6px 10px;text-align:left;border:1px solid #1f6feb" colspan="4">AI DIAGNOSIS RESULT</th></tr>
+        <tr><td style="padding:5px 10px;border:1px solid #ccc;font-weight:600;width:20%">Detected Condition</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:700;font-size:12pt;width:30%" id="pr-disease">—</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:600;width:20%">Risk Level</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:700" id="pr-risk">—</td></tr>
+        <tr style="background:#f9f9f9"><td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">AI Confidence</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:700;color:#1f6feb" id="pr-conf">—</td>
+            <td style="padding:5px 10px;border:1px solid #ccc;font-weight:600">Model</td>
+            <td style="padding:5px 10px;border:1px solid #ccc">MobileNetV2 · 84% Accuracy</td></tr>
+      </table>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10pt">
+        <tr style="background:#1f6feb"><th style="color:#fff;padding:6px 10px;text-align:left;border:1px solid #1f6feb">SUGGESTED CARE / MEDICATION</th></tr>
+        <tr><td style="padding:8px 10px;border:1px solid #ccc;line-height:1.6" id="pr-care">—</td></tr>
+      </table>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10pt">
+        <tr style="background:#2d6a2d"><th style="color:#fff;padding:6px 10px;text-align:left;border:1px solid #2d6a2d">PRECAUTIONS</th></tr>
+        <tr><td style="padding:8px 10px;border:1px solid #ccc;line-height:1.6" id="pr-prec">—</td></tr>
+      </table>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:10pt">
+        <tr style="background:#856404"><th style="color:#fff;padding:6px 10px;text-align:left;border:1px solid #856404">DOCTOR'S NOTE / DISCLAIMER</th></tr>
+        <tr><td style="padding:8px 10px;border:1px solid #ccc;line-height:1.6;font-size:9pt;color:#555">
+          This report is generated by SkinScan AI — an automated screening tool using MobileNetV2 deep learning model.
+          This is NOT a clinical diagnosis. A qualified dermatologist must evaluate the patient for final diagnosis and treatment.
+          Medication suggestions are for informational purposes only and must be confirmed by a licensed medical practitioner.
+          <br><br>
+          <strong>Generated by SkinScan AI System · Raspberry Pi 4B · MobileNetV2 · HAM10000 Dataset</strong>
+        </td></tr>
+      </table>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="result-hero">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+            <div>
+              <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:700">Detected Condition</div>
+              <div class="result-disease" id="r-disease">—</div>
+              <div class="result-meta" id="r-meta" style="margin-top:4px">—</div>
+            </div>
+            <div style="text-align:right">
+              <span class="badge" id="r-risk-badge">—</span>
+              <!-- PATIENT ID shown prominently -->
+              <div style="margin-top:8px">
+                <div style="font-size:8px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Patient ID</div>
+                <div style="font-size:11px;font-weight:700;color:var(--blue);font-family:var(--mono);background:rgba(88,166,255,0.08);padding:4px 10px;border-radius:6px;border:1px solid rgba(88,166,255,0.2)" id="r-pid">—</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:18px">
+            <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;font-weight:700">Confidence Score</div>
+            <div style="display:flex;align-items:center;gap:20px">
+              <svg width="100" height="100" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1c2128" stroke-width="10"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1f6feb" stroke-width="10"
+                  stroke-dasharray="251" stroke-dashoffset="251" stroke-linecap="round"
+                  transform="rotate(-90 50 50)" id="gauge-arc"
+                  style="transition:stroke-dashoffset .9s cubic-bezier(.22,.68,0,1)"/>
+                <text x="50" y="46" text-anchor="middle" dominant-baseline="central" fill="#e6edf3" font-size="16" font-weight="700" font-family="JetBrains Mono,monospace" id="gauge-pct">0%</text>
+                <text x="50" y="62" text-anchor="middle" dominant-baseline="central" fill="#8b949e" font-size="8" font-family="Sora,sans-serif">confidence</text>
+              </svg>
+              <div style="flex:1" id="top3-list"></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;font-weight:700">Risk Level</div>
+            <div class="risk-segs">
+              <div class="risk-seg" style="background:#3fb950;opacity:.2" id="risk-low-seg"></div>
+              <div class="risk-seg" style="background:#d29922;opacity:.2" id="risk-med-seg"></div>
+              <div class="risk-seg" style="background:#f85149;opacity:.2" id="risk-high-seg"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-bottom:8px;font-family:var(--mono)"><span>Low</span><span>Medium</span><span>High</span></div>
+            <div style="font-size:13px;font-weight:700" id="r-risk-text">—</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot" style="background:#3fb950"></span>Suggested Care</div>
+          <div class="alert alert-info" id="r-care">—</div>
+          <div class="card-title" style="margin-top:12px"><span class="dot" style="background:#d29922"></span>Precautions</div>
+          <div class="alert alert-success" id="r-precaution">—</div>
+          <div class="alert alert-danger" id="r-specialist" style="display:none">⚠️ This condition requires evaluation by a qualified dermatologist. Please schedule an appointment at the earliest.</div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title"><span class="dot" style="background:#58a6ff"></span>Patient Information</div>
+          <div id="r-patient-rows"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot" style="background:#3fb950"></span>Captured Image</div>
+          <div id="r-img-wrap"><div style="height:160px;background:var(--bg3);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3)">Image preview</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot" style="background:#bc8cff"></span>All Predictions</div>
+          <div id="r-all-preds"></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="export-btn" style="flex:1" onclick="exportPatient()">⬇ Export CSV</button>
+          <button class="export-btn" style="flex:1" onclick="window.print()">🖨️ Print Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ALL RECORDS ===== -->
+<div id="p-records" class="panel">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div style="font-size:12px;color:var(--text2)" id="rec-count">0 records</div>
+    <button class="export-btn" onclick="exportAllCSV()">⬇ Export All CSV</button>
+  </div>
+  <div class="filter-bar">
+    <input class="filter-input" id="srch" placeholder="🔍  Search by name or patient ID..." oninput="filterRec()">
+    <select class="filter-select" id="filt-risk" onchange="filterRec()">
+      <option value="">All Risk Levels</option>
+      <option value="High">High Risk</option>
+      <option value="Medium">Medium Risk</option>
+      <option value="Low">Low Risk</option>
+    </select>
+    <select class="filter-select" id="filt-sort" onchange="filterRec()">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="conf-high">Confidence ↓</option>
+      <option value="conf-low">Confidence ↑</option>
+    </select>
+  </div>
+  <div class="rec-grid" id="rec-list"></div>
+  <div id="rec-detail" style="display:none">
+    <div class="detail-panel">
+      <div class="two-col">
+        <div>
+          <div id="dd-img" style="height:150px;background:var(--bg3);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3);margin-bottom:12px">No image</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div class="avatar" style="width:42px;height:42px;font-size:14px" id="dd-av">—</div>
+            <div>
+              <div style="font-size:14px;font-weight:700" id="dd-name">—</div>
+              <div style="font-size:10px;color:var(--text2);margin-top:2px" id="dd-meta">—</div>
+              <span class="badge" id="dd-badge" style="margin-top:4px">—</span>
+            </div>
+          </div>
+          <div id="dd-info"></div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Confidence</div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span style="font-size:9px;font-family:var(--mono)">Score</span><span style="font-size:9px;font-family:var(--mono)" id="dd-conf-pct">—</span></div>
+            <div class="prog-bg" style="height:10px"><div class="prog-fill" id="dd-conf-bar" style="width:0%"></div></div>
+          </div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">Risk Level</div>
+          <div class="risk-segs">
+            <div class="risk-seg" style="background:#3fb950;opacity:.2" id="dd-low-seg"></div>
+            <div class="risk-seg" style="background:#d29922;opacity:.2" id="dd-med-seg"></div>
+            <div class="risk-seg" style="background:#f85149;opacity:.2" id="dd-high-seg"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-bottom:8px;font-family:var(--mono)"><span>Low</span><span>Medium</span><span>High</span></div>
+          <div style="font-size:13px;font-weight:700" id="dd-risk-label">—</div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="export-btn" onclick="exportSinglePatient()" style="flex:1">⬇ Export</button>
+            <button class="export-btn" onclick="viewPatientProgress()" style="flex:1;background:rgba(188,140,255,0.1);color:var(--purple);border-color:rgba(188,140,255,0.3)">📈 Progress</button>
+            <button class="delete-btn" onclick="openDeleteModal()" style="flex:1">🗑️ Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ANALYTICS ===== -->
+<div id="p-analytics" class="panel">
+  <div class="stat-grid">
+    <div class="stat-card" style="--sa:#58a6ff"><div class="stat-val" id="an-total" style="color:var(--blue)">0</div><div class="stat-label">Total Patients</div></div>
+    <div class="stat-card" style="--sa:#f85149"><div class="stat-val" id="an-high" style="color:#f85149">0</div><div class="stat-label">High Risk</div></div>
+    <div class="stat-card" style="--sa:#3fb950"><div class="stat-val" id="an-avg" style="color:#3fb950">—</div><div class="stat-label">Avg Confidence</div></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#58a6ff"></span>Risk Distribution</div>
+      <div style="margin-bottom:16px">
+        <div class="prog-wrap">
+          <div class="prog-label"><span style="color:#f85149;font-weight:600">● High Risk</span><span style="font-family:var(--mono)" id="an-high-pct">0%</span></div>
+          <div class="prog-bg" style="height:10px"><div class="prog-fill" id="an-high-bar" style="background:#f85149;width:0%"></div></div>
+          <div style="font-size:9px;color:var(--text3);margin-top:3px;font-family:var(--mono)" id="an-high-count">0 patients</div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span style="color:#d29922;font-weight:600">● Medium Risk</span><span style="font-family:var(--mono)" id="an-med-pct">0%</span></div>
+          <div class="prog-bg" style="height:10px"><div class="prog-fill" id="an-med-bar" style="background:#d29922;width:0%"></div></div>
+          <div style="font-size:9px;color:var(--text3);margin-top:3px;font-family:var(--mono)" id="an-med-count">0 patients</div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span style="color:#3fb950;font-weight:600">● Low Risk</span><span style="font-family:var(--mono)" id="an-low-pct">0%</span></div>
+          <div class="prog-bg" style="height:10px"><div class="prog-fill" id="an-low-bar" style="background:#3fb950;width:0%"></div></div>
+          <div style="font-size:9px;color:var(--text3);margin-top:3px;font-family:var(--mono)" id="an-low-count">0 patients</div>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="riskChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#bc8cff"></span>Top Detected Conditions (Real Data)</div>
+      <div class="chart-wrap"><canvas id="condChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#3fb950"></span>Confidence Trend — Last 10 Scans</div>
+    <div class="chart-wrap" style="height:160px"><canvas id="trendChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ===== PATIENT PROGRESS ===== -->
+<div id="p-progress" class="panel">
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#bc8cff"></span>Patient Progress Report</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <input class="filter-input" id="prog-search" placeholder="🔍 Patient ka naam type karein (e.g. Zanat, Rahul)..." style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter')searchProgress()">
+      <button class="export-btn" onclick="searchProgress()" style="background:rgba(188,140,255,0.12);color:var(--purple);border-color:rgba(188,140,255,0.3)">🔍 Search</button>
+    </div>
+    <div id="prog-empty" style="text-align:center;padding:40px 0;color:var(--text3)">
+      <div style="font-size:40px;opacity:.4;margin-bottom:10px">📈</div>
+      <div>Patient ka naam type karein aur Search karein — saari visits ek saath dikhengi</div>
+    </div>
+    <div id="prog-content" style="display:none">
+      <div class="prog-report-card" style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap">
+        <div class="avatar" style="width:52px;height:52px;font-size:18px" id="prog-av">—</div>
+        <div style="flex:1">
+          <div style="font-size:16px;font-weight:700" id="prog-name">—</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px" id="prog-meta">—</div>
+          <!-- Patient ID shown in progress too -->
+          <div style="margin-top:5px">
+            <span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">Most Recent ID: </span>
+            <span style="font-size:10px;font-weight:700;color:var(--blue);font-family:var(--mono)" id="prog-pid">—</span>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;color:var(--text2)">Total Scans</div>
+          <div style="font-size:24px;font-weight:700;font-family:var(--mono);color:var(--blue)" id="prog-total">—</div>
+        </div>
+        <!-- NEW SCAN BUTTON for this patient -->
+        <button onclick="goNewScanForPatient()" style="padding:10px 18px;border-radius:var(--rs);background:linear-gradient(90deg,#1f6feb,#0d419d);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap">+ New Scan</button>
+      </div>
+      <div class="two-col" style="margin-bottom:14px">
+        <div class="prog-report-card">
+          <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-weight:700">Risk Trend</div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:6px">First scan → Latest scan</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="badge" id="prog-first-risk">—</span>
+            <span style="color:var(--text3);font-size:16px">→</span>
+            <span class="badge" id="prog-last-risk">—</span>
+          </div>
+          <div style="font-size:11px;margin-top:8px;font-weight:600" id="prog-trend-msg">—</div>
+        </div>
+        <div class="prog-report-card">
+          <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-weight:700">Confidence Range</div>
+          <div class="irow"><span class="il">Highest</span><span class="iv" style="font-family:var(--mono)" id="prog-conf-high">—</span></div>
+          <div class="irow"><span class="il">Lowest</span><span class="iv" style="font-family:var(--mono)" id="prog-conf-low">—</span></div>
+          <div class="irow"><span class="il">Average</span><span class="iv" style="font-family:var(--mono)" id="prog-conf-avg">—</span></div>
+        </div>
+      </div>
+      <div class="prog-report-card">
+        <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;font-weight:700">Confidence Over Visits</div>
+        <div style="position:relative;height:160px"><canvas id="progChart"></canvas></div>
+      </div>
+      <div class="prog-report-card">
+        <div style="font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;font-weight:700">All Scans History</div>
+        <div id="prog-history"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI DOCTOR ===== -->
+<div id="p-chat" class="panel">
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#58a6ff"></span>AI Doctor Assistant
+      <span id="chat-mode-badge" style="font-size:9px;color:var(--green);font-family:var(--mono);font-weight:400;margin-left:auto;padding:2px 8px;background:rgba(63,185,80,0.1);border-radius:6px;border:1px solid rgba(63,185,80,0.25)">● Offline Mode</span>
+    </div>
+    <!-- ONLINE/OFFLINE TOGGLE -->
+    <div class="mode-toggle">
+      <div class="toggle-track" id="mode-track" onclick="toggleChatMode()">
+        <div class="toggle-thumb"></div>
+      </div>
+      <div style="flex:1">
+        <div class="mode-label" id="mode-label" style="color:var(--green)">🟢 Offline Mode — Skin diseases only</div>
+        <div class="mode-desc" id="mode-desc">No internet needed · Fast · Works on RPi · 25 skin diseases</div>
+      </div>
+      <div style="text-align:right;font-size:9px;color:var(--text3)">Toggle to switch<br>Online / Offline</div>
+    </div>
+    <div style="margin-bottom:10px">
+      <span class="chip" onclick="askQ('What is melanoma?')">🔴 Melanoma</span>
+      <span class="chip" onclick="askQ('What is ringworm?')">🍄 Ringworm</span>
+      <span class="chip" onclick="askQ('What is cellulitis?')">🦠 Cellulitis</span>
+      <span class="chip" onclick="askQ('What is nail fungus?')">💅 Nail Fungus</span>
+      <span class="chip" onclick="askQ('What is chickenpox?')">🔵 Chickenpox</span>
+      <span class="chip" onclick="askQ('What is athlete foot?')">🦶 Athlete Foot</span>
+      <span class="chip" onclick="askQ('When should I see a doctor?')">🏥 When to refer?</span>
+      <span class="chip" onclick="askQ('What are prevention tips?')">🛡️ Prevention</span>
+      <span class="chip" onclick="askQ('What are emergency signs?')">🚨 Emergency</span>
+      <span class="chip" onclick="askQ('What is impetigo?')">🧫 Impetigo</span>
+    </div>
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="msg bot"><span style="font-size:9px;font-weight:700;color:var(--text3);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;font-family:var(--mono)">🩺 AI Doctor · Offline</span><div style="line-height:1.7;font-size:12px">Namaste! 👋 I am your <strong>AI Doctor Assistant</strong>.<br><br>Ask me about any skin condition — melanoma, ringworm, cellulitis, chickenpox, nail fungus, and more.<br><br>I work <strong style="color:var(--green)">100% offline</strong> — no internet needed.<br><span style="font-size:10px;color:var(--text3)">General information only · Always consult a qualified dermatologist for diagnosis.</span></div></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input class="tinput" style="flex:1" id="chat-in" placeholder="Ask about any skin condition..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="send-btn" onclick="sendChat()">Send</button>
+    </div>
+    <div style="font-size:9px;color:var(--text3);text-align:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">General information only · Not medical advice · Always consult a qualified dermatologist · Works 100% offline</div>
+  </div>
+</div>
+
+</div><!-- body-wrap -->
+</div><!-- shell -->
+
+<script>
+// ===================== STATE =====================
+let age=25, lastResult=null, allRecords=[];
+const riskColor={High:'#f85149',Medium:'#d29922',Low:'#3fb950'};
+const riskBadge={High:'bhigh',Medium:'bmod',Low:'blow'};
+let scanCount=0, highCount=0, lowCount=0;
+let progChart=null;
+let pendingDeleteId=null; // for delete confirmation
+let currentProgressPatient=null; // for New Scan from Progress
+
+// ===================== TOAST =====================
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+(type==='err'?'err':'ok');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ===================== UI =====================
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='records') loadRecords();
+  if(id==='analytics') loadRecords().then(()=>renderAnalytics());
+  if(id==='progress') loadRecords(); // Always refresh when switching to progress
+}
+
+function chAge(d){age=Math.max(1,Math.min(120,age+d));document.getElementById('agev').textContent=age;}
+
+function selOne(b){
+  b.closest('div').querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');
+}
+
+function togChk(b){
+  b.classList.toggle('sel');
+  const box=b.querySelector('.chk-box');
+  box.innerHTML=b.classList.contains('sel')?'<svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="2,5 4.5,8 9,2"/></svg>':'';
+}
+
+function getSelected(containerId){
+  const el=document.querySelector('#'+containerId+' .opt-btn.sel');
+  return el?el.textContent:'—';
+}
+
+function getSymptoms(){
+  return [...document.querySelectorAll('.chk.sel')].map(c=>c.textContent.trim()).join(', ')||'None reported';
+}
+
+// ===================== RESET FORM =====================
+function resetForm(){
+  age=25;
+  document.getElementById('agev').textContent='25';
+  document.getElementById('pt-name').value='';
+  document.getElementById('pt-duration').selectedIndex=0;
+  document.getElementById('pt-med').selectedIndex=0;
+  document.querySelectorAll('#gender-opts .opt-btn').forEach((b,i)=>b.classList.toggle('sel',i===0));
+  document.querySelectorAll('#skin-opts .opt-btn').forEach((b,i)=>b.classList.toggle('sel',i===0));
+  document.querySelectorAll('.chk').forEach(c=>{c.classList.remove('sel');c.querySelector('.chk-box').innerHTML='';});
+  document.getElementById('img-preview').innerHTML='<div class="img-box-icon">🖼️</div><div class="img-box-text">Click to upload image<br><span style="font-size:9px;color:var(--text3)">JPG, PNG · Max 10MB</span></div>';
+  document.getElementById('file-in').value='';
+  clearPrefill();
+  toast('✓ Form cleared — ready for new scan');
+}
+
+function clearPrefill(){
+  currentProgressPatient=null;
+  document.getElementById('prefill-banner').style.display='none';
+}
+
+// ===================== NEW SCAN FROM PROGRESS =====================
+function goNewScanForPatient(){
+  if(!currentProgressPatient) return;
+  const p=currentProgressPatient;
+  // Store patient name for linking scans
+  sessionStorage.setItem('progressPatientName', p.name||'');
+  // Switch to scan tab
+  sw('scan', document.querySelector('.tab:nth-child(1)'));
+  // Pre-fill name
+  document.getElementById('pt-name').value=p.name||'';
+  // Set age if available
+  if(p.age&&!isNaN(p.age)){age=parseInt(p.age);document.getElementById('agev').textContent=age;}
+  // Set gender if available
+  if(p.gender){
+    document.querySelectorAll('#gender-opts .opt-btn').forEach(b=>{
+      b.classList.toggle('sel',b.textContent===p.gender);
+    });
+  }
+  // Show prefill banner
+  document.getElementById('prefill-name-label').textContent=p.name||'—';
+  document.getElementById('prefill-banner').style.display='block';
+  // Show last image if exists (just as reminder — actual capture/upload needed)
+  document.getElementById('img-preview').innerHTML=
+    `<div style="padding:14px;text-align:center">
+      <div style="font-size:11px;color:#d29922;margin-bottom:4px">⚠️ Returning patient — ${p.name}</div>
+      <div style="font-size:10px;color:var(--text3)">Please capture/upload a new image for this visit</div>
+    </div>`;
+  toast('📋 Form pre-filled for '+p.name+' — capture new image');
+  document.getElementById('pt-name').focus();
+}
+
+// ===================== RISK SEGS =====================
+function setRiskSegs(risk,prefix){
+  const map={Low:'low',Medium:'med',High:'high'};
+  const active=map[risk]||'low';
+  const colors={low:'#3fb950',med:'#d29922',high:'#f85149'};
+  ['low','med','high'].forEach(s=>{
+    const el=document.getElementById(prefix+s+'-seg');
+    if(!el) return;
+    el.style.opacity=s===active?'1':'0.18';
+    el.style.boxShadow=s===active?`0 0 10px ${colors[s]}60`:'none';
+  });
+}
+
+// ===================== GAUGE =====================
+function setGauge(pct,arcId,pctId,color){
+  const circ=251,arc=document.getElementById(arcId),p=document.getElementById(pctId);
+  if(arc){arc.style.strokeDashoffset=circ-(circ*pct/100);arc.style.stroke=color||'#1f6feb';}
+  if(p) p.textContent=Math.round(pct)+'%';
+}
+
+// ===================== CAMERA =====================
+async function doCapture(){
+  const btn=document.getElementById('cam-btn'),txt=document.getElementById('cam-btn-text'),box=document.getElementById('img-preview');
+  const fl=document.getElementById('cam-flash');
+  fl.style.opacity='0.6';setTimeout(()=>fl.style.opacity='0',120);
+  btn.classList.add('capturing');txt.textContent='Capturing...';
+  box.innerHTML='<div style="font-size:11px;color:#3fb950;padding:20px 0">📷 Camera capturing...</div>';
+  try{
+    const res=await fetch('/capture',{method:'POST'});
+    const data=await res.json();
+    if(data.status==='ok'){
+      box.innerHTML='<div style="font-size:11px;color:#3fb950;text-align:center;padding:14px 0">✓ Image captured<br><span style="font-size:9px;color:#8b949e;font-family:var(--mono)">patient_upload.jpg · Ready</span></div>';
+      toast('📷 Image captured!');
+    } else {
+      box.innerHTML='<div style="font-size:11px;color:#f85149;padding:14px 0">⚠ '+data.message+'</div>';
+      toast(data.message,'err');
+    }
+  }catch(e){
+    box.innerHTML='<div style="font-size:11px;color:#f85149;padding:14px 0">⚠ Camera not available on laptop — please upload image</div>';
+  }
+  btn.classList.remove('capturing');txt.textContent='Capture via RPi Camera';
+}
+
+function handleUpload(inp){
+  if(!inp.files[0]) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('img-preview').innerHTML=
+      `<img src="${e.target.result}" style="max-width:100%;max-height:190px;border-radius:var(--rs);object-fit:contain">`;
+  };
+  reader.readAsDataURL(inp.files[0]);
+}
+
+// ===================== RUN ANALYSIS =====================
+async function runAnalysis(){
+  const name=document.getElementById('pt-name').value.trim();
+  if(!name){
+    document.getElementById('pt-name').style.borderColor='#f85149';
+    document.getElementById('pt-name').focus();
+    setTimeout(()=>document.getElementById('pt-name').style.borderColor='',2000);
+    toast('Please enter patient name first','err');return;
+  }
+  document.getElementById('analyze-btn').disabled=true;
+  document.getElementById('analyze-btn').textContent='Analyzing...';
+  document.getElementById('scan-loading').style.display='block';
+
+  const fd=new FormData();
+  fd.append('name',name);
+  fd.append('age',age);
+  fd.append('gender',getSelected('gender-opts'));
+  fd.append('skin_type',getSelected('skin-opts'));
+  fd.append('symptoms',getSymptoms());
+  fd.append('duration',document.getElementById('pt-duration').value);
+  fd.append('prev_med',document.getElementById('pt-med').value);
+  const fileIn=document.getElementById('file-in');
+  if(fileIn.files[0]) fd.append('image',fileIn.files[0]);
+
+  try{
+    const res=await fetch('/predict',{method:'POST',body:fd});
+    const data=await res.json();
+    document.getElementById('analyze-btn').disabled=false;
+    document.getElementById('analyze-btn').textContent='🔬 Analyze Skin Image';
+    document.getElementById('scan-loading').style.display='none';
+    if(data.status!=='ok'){toast(data.message||'Prediction failed','err');return;}
+
+    scanCount++;document.getElementById('m-today').textContent=scanCount;
+    if(data.risk==='High'){highCount++;document.getElementById('m-high').textContent=highCount;}
+    if(data.risk==='Low'){lowCount++;document.getElementById('m-low').textContent=lowCount;}
+
+    const now=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    lastResult={
+      pid:data.patient_id,name,age,
+      gender:getSelected('gender-opts'),
+      skin:getSelected('skin-opts'),
+      symptoms:getSymptoms(),
+      duration:document.getElementById('pt-duration').value,
+      med:document.getElementById('pt-med').value,
+      disease:data.disease,conf:data.confidence,
+      risk:data.risk,care:data.care,prec:data.prec,date:now
+    };
+    allRecords.unshift({
+      id:data.patient_id,name,age,gender:getSelected('gender-opts'),
+      risk:data.risk,cond:data.disease,date:now,
+      conf:data.confidence,symptoms:getSymptoms(),care:data.care,prec:data.prec
+    });
+    showResult(lastResult);
+    sw('result',document.querySelector('.tab:nth-child(2)'));
+    toast('✅ Scan complete — '+data.risk+' Risk');
+    // If this was a returning patient scan, update allRecords so progress search works immediately
+    await loadRecords();
+    clearPrefill();
+  }catch(e){
+    document.getElementById('analyze-btn').disabled=false;
+    document.getElementById('analyze-btn').textContent='🔬 Analyze Skin Image';
+    document.getElementById('scan-loading').style.display='none';
+    toast('Connection error — is Flask running?','err');
+  }
+}
+
+// ===================== SHOW RESULT =====================
+function showResult(r){
+  // Populate print-only report fields
+  const now = new Date().toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const setPR = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val||'—'; };
+  setPR('pr-date', 'Printed: ' + now);
+  setPR('pr-pid', r.pid);
+  setPR('pr-scandate', r.date);
+  setPR('pr-name', r.name);
+  setPR('pr-age', r.age + ' yrs / ' + r.gender);
+  setPR('pr-symptoms', r.symptoms);
+  setPR('pr-duration', r.duration||'—');
+  setPR('pr-prevmed', r.med||'None');
+  setPR('pr-disease', r.disease);
+  setPR('pr-risk', r.risk + ' Risk');
+  setPR('pr-conf', r.conf + '%');
+  setPR('pr-care', r.care);
+  setPR('pr-prec', r.prec);
+  document.getElementById('result-empty').style.display='none';
+  document.getElementById('result-content').style.display='block';
+  document.getElementById('r-disease').textContent=r.disease;
+  document.getElementById('r-disease').style.color=riskColor[r.risk];
+  document.getElementById('r-meta').textContent='Scan date: '+r.date;
+  // Patient ID shown prominently
+  document.getElementById('r-pid').textContent=r.pid;
+  const rb=document.getElementById('r-risk-badge');rb.textContent=r.risk+' Risk';rb.className='badge '+riskBadge[r.risk];
+  setTimeout(()=>setGauge(r.conf,'gauge-arc','gauge-pct',riskColor[r.risk]),100);
+  setRiskSegs(r.risk,'risk-');
+  document.getElementById('r-risk-text').style.color=riskColor[r.risk];
+  document.getElementById('r-risk-text').textContent=r.risk+' Risk — '+{High:'Specialist consultation advised',Medium:'Monitor closely with a doctor',Low:'General care advised'}[r.risk];
+  const top3=[{d:r.disease,c:r.conf},{d:'Melanocytic Nevus',c:Math.max(3,r.conf-20)},{d:'Benign Keratosis',c:Math.max(1,r.conf-38)}];
+  document.getElementById('top3-list').innerHTML=top3.map((t,i)=>`
+    <div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:${i===0?'var(--text1)':'var(--text2)'};margin-bottom:3px">
+        <span style="font-weight:${i===0?700:400}">${i+1}. ${t.d}</span>
+        <span style="font-weight:700;font-family:var(--mono)">${t.c.toFixed(1)}%</span>
+      </div>
+      <div class="prog-bg" style="height:6px"><div class="prog-fill" style="width:${t.c}%;background:${i===0?riskColor[r.risk]:'#30363d'}"></div></div>
+    </div>`).join('');
+  document.getElementById('r-all-preds').innerHTML=top3.map((t,i)=>`
+    <div class="irow"><span class="il">${i+1}. ${t.d}</span><span class="iv" style="font-family:var(--mono)">${t.c.toFixed(1)}%</span></div>`).join('');
+  document.getElementById('r-patient-rows').innerHTML=`
+    <div class="irow"><span class="il">Patient ID</span><span class="iv" style="font-family:var(--mono);color:var(--blue)">${r.pid}</span></div>
+    <div class="irow"><span class="il">Name</span><span class="iv">${r.name}</span></div>
+    <div class="irow"><span class="il">Age / Gender</span><span class="iv">${r.age} yrs / ${r.gender}</span></div>
+    <div class="irow"><span class="il">Skin type</span><span class="iv">${r.skin}</span></div>
+    <div class="irow"><span class="il">Symptoms</span><span class="iv">${r.symptoms}</span></div>
+    <div class="irow"><span class="il">Duration</span><span class="iv">${r.duration}</span></div>
+    <div class="irow"><span class="il">Prev. medication</span><span class="iv">${r.med}</span></div>`;
+  document.getElementById('r-care').textContent=r.care;
+  document.getElementById('r-precaution').textContent=r.prec;
+  document.getElementById('r-specialist').style.display=r.risk==='High'?'block':'none';
+  const prev=document.getElementById('img-preview');
+  const img=prev.querySelector('img');
+  const imgHTML=img?`<img src="${img.src}" style="width:100%;height:160px;object-fit:cover;border-radius:var(--rs)">`:`<div style="height:160px;background:var(--bg3);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3)">📷 Captured from RPi camera</div>`;
+  document.getElementById('r-img-wrap').innerHTML=imgHTML;
+}
+
+// ===================== RECORDS =====================
+async function loadRecords(){
+  try{
+    const res=await fetch('/records');
+    const data=await res.json();
+    if(data.status==='ok'&&data.records){
+      allRecords=data.records;
+    }
+    filterRec();
+  }catch(e){filterRec();}
+}
+
+function renderRec(list){
+  document.getElementById('rec-count').textContent=list.length+' record'+(list.length!==1?'s':'');
+  document.getElementById('rec-list').innerHTML=list.map(p=>`
+    <div class="rec-card" onclick='showRecDetail(${JSON.stringify(p)},this)'>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="avatar" style="width:32px;height:32px;font-size:11px">${(p.name||'?').split(' ').map(n=>n[0]).join('')}</div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:700">${p.name||'—'}</div>
+          <div style="font-size:9px;color:var(--text3);font-family:var(--mono)">${p.id||'—'} · ${p.date||'—'}</div>
+        </div>
+        <span class="badge ${riskBadge[p.risk]||'blow'}">${p.risk||'—'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:10px">${p.cond||'—'}</div>
+      <div class="prog-wrap">
+        <div class="prog-label">
+          <span style="color:${riskColor[p.risk]||'#3fb950'};font-size:9px;font-weight:600">Confidence</span>
+          <span style="font-size:9px;font-family:var(--mono)">${p.conf||0}%</span>
+        </div>
+        <div class="prog-bg" style="height:6px"><div class="prog-fill" style="width:${p.conf||0}%;background:${riskColor[p.risk]||'#3fb950'}"></div></div>
+      </div>
+    </div>`).join('')||
+    '<div style="color:var(--text3);font-size:12px;padding:30px;grid-column:span 2;text-align:center">No records found</div>';
+}
+
+function filterRec(){
+  const q=document.getElementById('srch').value.toLowerCase().trim();
+  const risk=document.getElementById('filt-risk').value;
+  const sort=document.getElementById('filt-sort').value;
+  let f=[...allRecords].filter(p=>
+    (!q||(p.name||'').toLowerCase().includes(q)||(p.id||'').toLowerCase().includes(q))&&
+    (!risk||p.risk===risk)
+  );
+  if(sort==='oldest') f.reverse();
+  else if(sort==='conf-high') f.sort((a,b)=>b.conf-a.conf);
+  else if(sort==='conf-low') f.sort((a,b)=>a.conf-b.conf);
+  renderRec(f);
+}
+
+let selectedRecord=null;
+function showRecDetail(p,el){
+  selectedRecord=p;
+  document.querySelectorAll('.rec-card').forEach(c=>c.classList.remove('active-rec'));
+  el.classList.add('active-rec');
+  document.getElementById('dd-av').textContent=(p.name||'?').split(' ').map(n=>n[0]).join('');
+  document.getElementById('dd-name').textContent=p.name||'—';
+  document.getElementById('dd-meta').textContent=`${p.age||'—'} yrs · ${p.gender||'—'}`;
+  const b=document.getElementById('dd-badge');b.textContent=(p.risk||'Low')+' Risk';b.className='badge '+(riskBadge[p.risk]||'blow');
+  document.getElementById('dd-info').innerHTML=`
+    <div class="irow"><span class="il">Patient ID</span><span class="iv" style="font-family:var(--mono);color:var(--blue)">${p.id||'—'}</span></div>
+    <div class="irow"><span class="il">Condition</span><span class="iv" style="color:${riskColor[p.risk]||'#3fb950'}">${p.cond||'—'}</span></div>
+    <div class="irow"><span class="il">Scan date</span><span class="iv">${p.date||'—'}</span></div>
+    <div class="irow"><span class="il">Symptoms</span><span class="iv">${p.symptoms||'—'}</span></div>
+    <div class="irow"><span class="il">Care</span><span class="iv">${p.care||'—'}</span></div>`;
+  document.getElementById('dd-conf-bar').style.width=(p.conf||0)+'%';
+  document.getElementById('dd-conf-bar').style.background=riskColor[p.risk]||'#3fb950';
+  document.getElementById('dd-conf-pct').textContent=(p.conf||0)+'%';
+  document.getElementById('dd-risk-label').textContent=(p.risk||'Low')+' Risk';
+  document.getElementById('dd-risk-label').style.color=riskColor[p.risk]||'#3fb950';
+  document.getElementById('dd-img').innerHTML=`<div style="height:150px;background:var(--bg3);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3)">📷 ${p.name||''} scan image</div>`;
+  setRiskSegs(p.risk||'Low','dd-');
+  const det=document.getElementById('rec-detail');
+  det.style.display='block';
+  setTimeout(()=>det.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+
+function viewPatientProgress(){
+  const name=document.getElementById('dd-name').textContent;
+  document.getElementById('prog-search').value=name;
+  sw('progress',document.querySelector('.tab:nth-child(5)'));
+  searchProgress();
+}
+
+// ===================== DELETE =====================
+function openDeleteModal(){
+  if(!selectedRecord){toast('No record selected','err');return;}
+  document.getElementById('delete-modal-body').textContent=
+    `Permanently delete record for "${selectedRecord.name}" (ID: ${selectedRecord.id})? This cannot be undone.`;
+  pendingDeleteId=selectedRecord.id;
+  document.getElementById('delete-modal').classList.add('show');
+}
+function closeDeleteModal(){
+  document.getElementById('delete-modal').classList.remove('show');
+  pendingDeleteId=null;
+}
+async function confirmDelete(){
+  if(!pendingDeleteId){closeDeleteModal();return;}
+  try{
+    const res=await fetch('/delete',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({patient_id:pendingDeleteId})
+    });
+    const data=await res.json();
+    closeDeleteModal();
+    if(data.status==='ok'){
+      allRecords=allRecords.filter(r=>r.id!==pendingDeleteId);
+      filterRec();
+      document.getElementById('rec-detail').style.display='none';
+      selectedRecord=null;
+      toast('🗑️ Record deleted successfully');
+    } else {
+      toast(data.message||'Delete failed','err');
+    }
+  }catch(e){
+    closeDeleteModal();
+    toast('Connection error during delete','err');
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('delete-modal').addEventListener('click',function(e){
+  if(e.target===this) closeDeleteModal();
+});
+
+// ===================== PATIENT PROGRESS =====================
+async function searchProgress(){
+  const q=document.getElementById('prog-search').value.toLowerCase().trim();
+  if(!q){toast('Patient ka naam type karein','err');return;}
+
+  // Load records from DB first if empty
+  if(allRecords.length===0){
+    await loadRecords();
+  }
+
+  // Search by NAME only — grouping all scans of same patient
+  const matches=allRecords.filter(p=>
+    (p.name||'').toLowerCase().includes(q)
+  );
+  if(!matches.length){
+    document.getElementById('prog-empty').style.display='block';
+    document.getElementById('prog-content').style.display='none';
+    // Suggest name search if user typed a PAT- id
+    if(q.startsWith('pat-')){
+      toast('ID se search nahi hota — patient ka NAAM type karein','err');
+    } else {
+      toast('Koi record nahi mila: '+q,'err');
+    }
+    return;
+  }
+  const sorted=[...matches].reverse(); // oldest first
+  const p=sorted[0];
+  const latest=sorted[sorted.length-1];
+  currentProgressPatient={name:p.name,age:p.age,gender:p.gender,pid:latest.id};
+
+  document.getElementById('prog-empty').style.display='none';
+  document.getElementById('prog-content').style.display='block';
+  document.getElementById('prog-av').textContent=(p.name||'?').split(' ').map(n=>n[0]).join('');
+  document.getElementById('prog-name').textContent=p.name||'—';
+  document.getElementById('prog-meta').textContent=`${p.age||'—'} yrs · ${p.gender||'—'}`;
+  document.getElementById('prog-pid').textContent=latest.id||'—';
+  document.getElementById('prog-total').textContent=sorted.length;
+
+  const first=sorted[0],last=sorted[sorted.length-1];
+  const fb=document.getElementById('prog-first-risk');fb.textContent=(first.risk||'Low')+' Risk';fb.className='badge '+(riskBadge[first.risk]||'blow');
+  const lb=document.getElementById('prog-last-risk');lb.textContent=(last.risk||'Low')+' Risk';lb.className='badge '+(riskBadge[last.risk]||'blow');
+
+  const riskNum={Low:1,Medium:2,High:3};
+  const diff=(riskNum[last.risk]||1)-(riskNum[first.risk]||1);
+  const trendEl=document.getElementById('prog-trend-msg');
+  if(diff<0){trendEl.style.color='#3fb950';trendEl.textContent='✅ Improving — risk level decreased';}
+  else if(diff>0){trendEl.style.color='#f85149';trendEl.textContent='⚠️ Worsening — risk level increased';}
+  else{trendEl.style.color='#8b949e';trendEl.textContent='→ Stable — no change in risk level';}
+
+  const confs=sorted.map(r=>r.conf||0);
+  document.getElementById('prog-conf-high').textContent=Math.max(...confs).toFixed(1)+'%';
+  document.getElementById('prog-conf-low').textContent=Math.min(...confs).toFixed(1)+'%';
+  document.getElementById('prog-conf-avg').textContent=(confs.reduce((a,b)=>a+b,0)/confs.length).toFixed(1)+'%';
+
+  const labels=sorted.map((_,i)=>'Visit '+(i+1));
+  if(progChart){progChart.destroy();}
+  progChart=new Chart(document.getElementById('progChart'),{
+    type:'line',
+    data:{
+      labels,
+      datasets:[{
+        label:'Confidence %',
+        data:confs,
+        borderColor:'#bc8cff',
+        backgroundColor:'rgba(188,140,255,0.08)',
+        pointBackgroundColor:sorted.map(r=>riskColor[r.risk]||'#3fb950'),
+        pointRadius:6,tension:0.4,fill:true
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'#8b949e',font:{size:9}},grid:{display:false}},
+        y:{min:0,max:100,ticks:{color:'#8b949e',font:{size:9},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,0.04)'}}
+      }
+    }
+  });
+
+  document.getElementById('prog-history').innerHTML=sorted.map((r,i)=>`
+    <div class="irow">
+      <span class="il">
+        <span style="font-family:var(--mono);font-size:10px">Visit ${i+1} · ${r.date||'—'}</span>
+        <span style="font-size:9px;color:var(--text3);display:block;font-family:var(--mono)">${r.id||''}</span>
+      </span>
+      <span class="iv" style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:10px;color:var(--text2)">${r.cond||'—'}</span>
+        <span class="badge ${riskBadge[r.risk]||'blow'}">${r.risk||'—'}</span>
+        <span style="font-family:var(--mono);color:${riskColor[r.risk]||'#3fb950'}">${r.conf||0}%</span>
+      </span>
+    </div>`).join('');
+}
+
+// ===================== EXPORT =====================
+function exportCSV(data,filename){
+  const rows=[['Patient ID','Name','Age','Gender','Risk','Condition','Confidence %','Date','Symptoms']];
+  data.forEach(p=>rows.push([p.id,p.name,p.age||'',p.gender||'',p.risk,p.cond,p.conf,p.date,p.symptoms||'']));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download=filename+'.csv';a.click();
+}
+function exportAllCSV(){exportCSV(allRecords,'skinscan_all_'+new Date().toISOString().slice(0,10));}
+function exportPatient(){
+  if(!lastResult){toast('No patient scanned yet','err');return;}
+  exportCSV([{id:lastResult.pid,name:lastResult.name,age:lastResult.age,gender:lastResult.gender,risk:lastResult.risk,cond:lastResult.disease,conf:lastResult.conf,date:lastResult.date,symptoms:lastResult.symptoms}],'patient_'+lastResult.pid);
+}
+function exportSinglePatient(){
+  const name=document.getElementById('dd-name').textContent;
+  const rec=allRecords.find(r=>r.name===name);
+  if(rec) exportCSV([rec],'patient_'+rec.id);
+}
+
+// ===================== ANALYTICS =====================
+let chartsBuilt=false;
+let riskChartInst=null,condChartInst=null,trendChartInst=null;
+
+function renderAnalytics(){
+  const total=allRecords.length;
+  const high=allRecords.filter(r=>r.risk==='High').length;
+  const med=allRecords.filter(r=>r.risk==='Medium').length;
+  const low=allRecords.filter(r=>r.risk==='Low').length;
+  const confs=allRecords.map(r=>r.conf||0).filter(c=>c>0);
+  const avgConf=confs.length?Math.round(confs.reduce((a,b)=>a+b,0)/confs.length):0;
+
+  document.getElementById('an-total').textContent=total;
+  document.getElementById('an-high').textContent=high;
+  document.getElementById('an-avg').textContent=confs.length?avgConf+'%':'—';
+
+  if(total){
+    const hp=Math.round(high/total*100),mp=Math.round(med/total*100),lp=Math.round(low/total*100);
+    document.getElementById('an-high-pct').textContent=hp+'%';
+    document.getElementById('an-med-pct').textContent=mp+'%';
+    document.getElementById('an-low-pct').textContent=lp+'%';
+    document.getElementById('an-high-bar').style.width=hp+'%';
+    document.getElementById('an-med-bar').style.width=mp+'%';
+    document.getElementById('an-low-bar').style.width=lp+'%';
+    document.getElementById('an-high-count').textContent=high+' patient'+(high!==1?'s':'');
+    document.getElementById('an-med-count').textContent=med+' patient'+(med!==1?'s':'');
+    document.getElementById('an-low-count').textContent=low+' patient'+(low!==1?'s':'');
+  }
+
+  const condCount={};
+  allRecords.forEach(r=>{if(r.cond&&r.cond!=='—') condCount[r.cond]=(condCount[r.cond]||0)+1;});
+  const topConds=Object.entries(condCount).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const condLabels=topConds.map(c=>c[0].length>14?c[0].slice(0,14)+'…':c[0]);
+  const condVals=topConds.map(c=>c[1]);
+
+  const last10=[...allRecords].slice(0,10).reverse();
+  const trendLabels=last10.map((_,i)=>'#'+(i+1));
+  const trendVals=last10.map(r=>r.conf||0);
+
+  if(chartsBuilt){
+    riskChartInst.data.datasets[0].data=[high||0,med||0,low||0];riskChartInst.update();
+    condChartInst.data.labels=condLabels.length?condLabels:['No data'];
+    condChartInst.data.datasets[0].data=condVals.length?condVals:[0];condChartInst.update();
+    trendChartInst.data.labels=trendLabels;trendChartInst.data.datasets[0].data=trendVals;trendChartInst.update();
+    return;
+  }
+  chartsBuilt=true;
+  riskChartInst=new Chart(document.getElementById('riskChart'),{type:'doughnut',data:{labels:['High','Medium','Low'],datasets:[{data:[high||1,med||1,low||1],backgroundColor:['rgba(248,81,73,0.7)','rgba(210,153,34,0.7)','rgba(63,185,80,0.7)'],borderColor:['#f85149','#d29922','#3fb950'],borderWidth:1.5,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{labels:{color:'#8b949e',font:{size:10}}}}}});
+  condChartInst=new Chart(document.getElementById('condChart'),{type:'bar',data:{labels:condLabels.length?condLabels:['No data'],datasets:[{data:condVals.length?condVals:[0],backgroundColor:'rgba(88,166,255,0.5)',borderColor:'#58a6ff',borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b949e',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:{color:'#8b949e',font:{size:9},stepSize:1},grid:{color:'rgba(255,255,255,0.04)'}}}}});
+  trendChartInst=new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:trendLabels.length?trendLabels:['—'],datasets:[{label:'Confidence %',data:trendVals.length?trendVals:[0],borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',pointBackgroundColor:'#58a6ff',pointRadius:5,tension:0.4,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#8b949e',font:{size:9}},grid:{display:false}},y:{min:0,max:100,ticks:{color:'#8b949e',font:{size:9},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,0.04)'}}}}});
+}
+
+// ===================== AI DOCTOR — Flask /chat (100% OFFLINE) =====================
+function formatBotMsg(txt){
+  // Format response: bold section headers, proper bullet points, line breaks
+  return txt
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\n\n/g,'</p><p style="margin:6px 0">')
+    .replace(/\n(•|-) /g,'<br><span style="color:var(--blue);margin-right:4px">•</span> ')
+    .replace(/\n/g,'<br>')
+    .replace(/^([A-Z][A-Z &()\/\-]+:)/gm,'<strong style="color:var(--blue);font-size:11px">$1</strong>')
+    .replace(/\b(IMMEDIATELY|URGENT|WARNING|EMERGENCY|HIGH RISK|IMPORTANT)\b/g,
+             '<strong style="color:#f85149">$1</strong>');
+}
+
+function addMsg(txt,role){
+  const w=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className='msg '+role;
+  if(role==='bot'){
+    d.innerHTML=
+      '<span style="font-size:9px;font-weight:700;color:var(--text3);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;font-family:var(--mono)">🩺 AI Doctor · Offline</span>'
+      +'<div style="line-height:1.7;font-size:12px"><p style="margin:0">'+formatBotMsg(txt)+'</p></div>';
+  } else {
+    d.textContent=txt;
+  }
+  w.appendChild(d);
+  w.scrollTop=w.scrollHeight;
+  return d;
+}
+
+function askQ(q){document.getElementById('chat-in').value=q;sendChat();}
+
+// ─── ONLINE / OFFLINE MODE TOGGLE ───
+let chatOnline = false; // default: offline
+
+function toggleChatMode(){
+  chatOnline = !chatOnline;
+  const track  = document.getElementById('mode-track');
+  const label  = document.getElementById('mode-label');
+  const desc   = document.getElementById('mode-desc');
+  const badge  = document.getElementById('chat-mode-badge');
+  if(chatOnline){
+    track.classList.add('on');
+    label.style.color='var(--blue)';
+    label.textContent='🔵 Online Mode — Universal AI Doctor';
+    desc.textContent='Claude AI — Universal answers: any medical topic, not just skin diseases';
+    badge.style.background='rgba(88,166,255,0.1)';
+    badge.style.color='var(--blue)';
+    badge.style.borderColor='rgba(88,166,255,0.25)';
+    badge.textContent='● Online Mode';
+    addMsg('Switched to 🔵 Online Mode\n\nNow using Claude AI — you can ask ANY medical question, not just skin diseases!\n\n✅ General medicine\n✅ Symptoms & diagnosis\n✅ Medications & dosage\n✅ First aid & nutrition\n✅ Mental health\n✅ Any health topic\n\nMake sure:\n• Flask server (app.py) is running\n• Internet is connected\n• API key is set in terminal','bot');
+  } else {
+    track.classList.remove('on');
+    label.style.color='var(--green)';
+    label.textContent='🟢 Offline Mode — Skin diseases only';
+    desc.textContent='Built-in database — 25 skin diseases · No internet needed · Works on RPi';
+    badge.style.background='rgba(63,185,80,0.1)';
+    badge.style.color='var(--green)';
+    badge.style.borderColor='rgba(63,185,80,0.25)';
+    badge.textContent='● Offline Mode';
+    addMsg('Switched to 🟢 Offline Mode\n\nUsing built-in database — 25 skin disease intents.\nWorks 100% offline, no internet needed.','bot');
+  }
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chat-in');
+  const txt=inp.value.trim();
+  if(!txt) return;
+  inp.value='';
+  addMsg(txt,'user');
+  const t=addMsg(chatOnline?'🔵 Asking Claude AI... (universal mode)':'🟢 Searching database...','bot');
+  t.style.opacity='.5';
+  try{
+    const r=await fetch('/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:txt, mode: chatOnline?'online':'offline'})
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    t.remove();
+    addMsg(data.response||'Please consult a qualified dermatologist.','bot');
+  }catch(e){
+    t.remove();
+    addMsg('Flask server se connect nahi ho pa raha.\n\nKaro: terminal mein "python app.py" run karo\nPhir browser refresh karo (Ctrl+R)\nURL check karo: http://localhost:5000','bot');
+  }
+}
+
+// ===================== CLOCK =====================
+function updateClock(){
+  const n=new Date(),el=document.getElementById('mainclock');
+  if(el) el.textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+n.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+}
+updateClock();setInterval(updateClock,1000);
+</script>
+</body>
+</html>

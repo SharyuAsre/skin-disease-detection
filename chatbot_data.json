@@ -1,0 +1,383 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi", "hello", "hey", "namaste", "hii", "helo", "hola", "good morning",
+        "good afternoon", "good evening", "greetings", "sup", "what's up", "howdy",
+        "namaskar", "assalamu alaikum", "sat sri akal", "jai hind"
+      ],
+      "responses": [
+        "Namaste! 👋 Main hoon aapka AI Doctor Assistant. Koi bhi skin disease ke baare mein poochh sakte hain — symptoms, treatment, medication, precautions sab kuch!\n\nMain in diseases ke baare mein jaanta hoon:\n• Melanoma, BCC, Actinic Keratosis (Cancer)\n• Ringworm, Athlete's Foot, Nail Fungus (Fungal)\n• Cellulitis, Impetigo (Bacterial)\n• Chickenpox, Shingles (Viral)\n• Mole, Dermatofibroma, Keratosis (Benign)\n• Acne, Eczema, Psoriasis, Rosacea aur bahut kuch!\n\nKya poochna hai aapko? 😊",
+        "Hello! Welcome to SkinScan AI Doctor. 🩺\n\nAap kisi bhi skin condition ke baare mein poochh sakte hain — symptoms se lekar medication tak sab bata sakta hoon.\n\nKya help chahiye aapko?",
+        "Hey! Main aapka personal AI Skin Doctor hoon. Koi bhi sawaal poochho — skin disease, symptoms, treatment ya precaution — sab answer karunga! 😊"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye", "goodbye", "see you", "alvida", "tata", "ok bye", "thank you bye",
+        "exit", "close", "band karo", "chalte hain", "later"
+      ],
+      "responses": [
+        "Alvida! Apna khayal rakhiye. 🙏\n\nYaad rakhein — kisi bhi serious skin problem ke liye qualified dermatologist se zaroor milein.",
+        "Take care! Skin ki achhi care karein — sunscreen lagaayein, clean rakkhein. Dobara aana! 😊"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you", "thanks", "thankyou", "thank u", "shukriya", "dhanyawad",
+        "bahut shukriya", "bahut achha", "helpful", "great", "good info", "nice"
+      ],
+      "responses": [
+        "Aapka swagat hai! 😊 Koi aur sawaal ho toh zaroor poochhein.",
+        "Khushi hui help karke! Apna khayal rakhein aur doctor se zaroor milein kisi serious problem mein. 🙏"
+      ]
+    },
+    {
+      "tag": "melanoma",
+      "patterns": [
+        "melanoma", "skin cancer", "black mole", "dangerous mole", "cancer mole",
+        "malignant", "skin ka cancer", "kala til", "changing mole", "mole growing",
+        "mole changing color", "asymmetric mole", "mel", "what is melanoma",
+        "melanoma kya hai", "melanoma symptoms", "melanoma treatment"
+      ],
+      "responses": [
+        "🔴 MELANOMA — HIGH RISK (Skin Cancer)\n\nKya hai: Melanoma ek serious skin cancer hai jo pigment cells (melanocytes) mein hota hai. Agar jaldi pakda jaaye toh treatable hai.\n\n📋 SYMPTOMS:\n• Mole jo asymmetric ho (dono sides alag)\n• Border irregular ya jagged ho\n• Multiple colors — brown, black, red, white, blue\n• Diameter 6mm se bada (pencil eraser se bada)\n• Evolving — shape, size ya color badal raha ho\n• Bleeding ya itching kare\n\n⚠️ ABCDE RULE YAAD RAKHO:\nA = Asymmetry | B = Border | C = Color | D = Diameter | E = Evolving\n\n💊 TREATMENT (Doctor prescribed):\n• Surgical excision (primary treatment)\n• Immunotherapy (advanced cases)\n• Radiation therapy\n• BRAF inhibitors (targeted therapy)\n\n⚠️ IMMEDIATE ACTION:\nTurant dermatologist ya oncologist se milein!\nGhareloo treatment MAT karein.\n\n🛡️ PREVENTION:\n• Daily SPF 50+ sunscreen lagaayein\n• Tanning beds avoid karein\n• Monthly skin self-check karein\n• Annual dermatologist visit (40+ age ke baad)"
+      ]
+    },
+    {
+      "tag": "basal_cell_carcinoma",
+      "patterns": [
+        "basal cell", "bcc", "basal cell carcinoma", "pearly bump", "waxy bump",
+        "skin cancer basal", "bcc kya hai", "basal cell kya hai",
+        "what is bcc", "basal cell symptoms", "basal cell treatment"
+      ],
+      "responses": [
+        "🔴 BASAL CELL CARCINOMA (BCC) — HIGH RISK\n\nKya hai: Sabse common skin cancer. Slowly grow karta hai aur rarely spread karta hai. Jaldi pakdo toh completely treatable!\n\n📋 SYMPTOMS:\n• Pearly ya waxy raised bump (usually face, neck, hands)\n• Flat flesh-colored scar jaisi jagah\n• Sore jo heal hota hai phir wapas aata hai\n• Pink growth with raised edges\n• Bleeding ya crusting\n\n💊 TREATMENT (Doctor prescribed):\n• Mohs Micrographic Surgery (most effective)\n• Surgical excision\n• Cryotherapy (liquid nitrogen)\n• Topical: Imiquimod cream (Aldara) — doctor prescribed\n• Radiation therapy (if surgery not possible)\n\n🛡️ PRECAUTIONS:\n• Strict sun avoidance\n• SPF 50+ sunscreen DAILY\n• Wide-brimmed hat + UV protective clothing\n• Regular 3-6 monthly dermatologist check\n• No tanning beds — ever!\n\n⚠️ DOCTOR SE MILEIN — 1-2 din ke andar appointment lo!"
+      ]
+    },
+    {
+      "tag": "actinic_keratosis",
+      "patterns": [
+        "actinic keratosis", "akiec", "rough patch", "scaly patch sun", "precancer",
+        "pre cancer skin", "solar keratosis", "sun damage skin", "actinic kya hai",
+        "rough skin patch", "what is actinic keratosis", "actinic keratosis treatment"
+      ],
+      "responses": [
+        "🟠 ACTINIC KERATOSIS — MEDIUM-HIGH RISK (Pre-cancerous)\n\nKya hai: Sun damage se hone wali rough scaly patch jo pre-cancerous hoti hai. Agar treat na karein toh Squamous Cell Carcinoma ban sakti hai.\n\n📋 SYMPTOMS:\n• Rough, dry, scaly patch (sandpaper jaisi feel)\n• Color: pink, red ya brown\n• 1-2 cm size\n• Itching, burning ya tenderness\n• Face, ears, scalp, hands pe common (sun-exposed areas)\n\n💊 TREATMENT (Doctor prescribed):\n• Cryotherapy — liquid nitrogen se freeze karna (most common)\n• Topical 5-Fluorouracil cream (Efudex) — 2-4 weeks\n• Imiquimod cream (Aldara)\n• Photodynamic therapy (PDT)\n• Diclofenac 3% gel (mild cases)\n\n🛡️ PRECAUTIONS:\n• SPF 50+ sunscreen — har roz, chahe cloudy ho\n• Peaked hat wear karein outdoors\n• 10am-4pm sun exposure avoid\n• Regular dermatologist follow-up (har 6 mahine)\n• Do NOT scratch ya peel karein\n\n⚠️ Dermatologist se milein — yeh precancerous hai!"
+      ]
+    },
+    {
+      "tag": "mole",
+      "patterns": [
+        "mole", "til", "nv", "nevus", "melanocytic nevus", "benign mole",
+        "normal mole", "mole check", "til kya hai", "mole safe hai",
+        "mole remove", "common mole", "what is mole", "mole symptoms"
+      ],
+      "responses": [
+        "🟢 MELANOCYTIC NEVUS (Mole / Til) — LOW RISK\n\nKya hai: Pigment cells ka common benign growth. Zyaadatar completely harmless hota hai.\n\n📋 NORMAL MOLE KI CHARACTERISTICS:\n• Round ya oval shape\n• Smooth even border\n• Uniform tan ya brown color\n• Usually smaller than 6mm\n• Stable — nahi badalta\n\n⚠️ ABCDE CHECK (Monthly self-check karein):\n• A — Asymmetry? Dono halves alag?\n• B — Border jagged ya irregular?\n• C — Color — multiple colors?\n• D — Diameter 6mm se bada?\n• E — Evolving — kuch badal raha hai?\n\nAgar koi bhi 'haan' ho — doctor se milein!\n\n💊 TREATMENT:\n• Normal mole — koi treatment nahi chahiye\n• Suspicious mole — biopsy + excision by dermatologist\n• Cosmetic removal — laser ya surgical excision\n\n🛡️ PRECAUTIONS:\n• SPF 30+ sunscreen daily\n• Tanning beds avoid\n• Monthly self-examination\n• Annual skin check by dermatologist (especially 40+ age)"
+      ]
+    },
+    {
+      "tag": "cellulitis",
+      "patterns": [
+        "cellulitis", "ba-cellulitis", "bacterial skin infection", "red swollen skin",
+        "spreading redness", "warm skin infection", "skin bacterial", "cellulitis kya hai",
+        "lal sujan skin", "skin infection spreading", "what is cellulitis",
+        "cellulitis treatment", "cellulitis medicine", "cellulitis symptoms"
+      ],
+      "responses": [
+        "🟡 CELLULITIS (BA-Cellulitis) — MEDIUM RISK\n\nKya hai: Bacterial skin infection jo deeper skin layers ko affect karta hai. Bacteria (usually Streptococcus ya Staphylococcus) skin mein chhoti cuts ya bites se ghus jaate hain.\n\n📋 SYMPTOMS:\n• Red, swollen, warm aur tender skin\n• Redness rapidly spread hoti hai\n• Fever aur chills (moderate/severe)\n• Skin orange peel jaisi dikhti hai\n• Possible pus ya discharge\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Oral Antibiotics (Main Treatment):\n• Amoxicillin + Clavulanic Acid 625mg (Augmentin, Clavam 625) — 5-10 din\n• Cephalexin 500mg (Sporidex 500, Ceporex) — 5-7 din\n• Clindamycin 300mg (Dalacin C) — penicillin allergy pe — 5-10 din\n\n2️⃣ Topical (Supportive only):\n• Mupirocin ointment — agar wound entry point ho\n• Fusidic acid cream\n• Betadine (skin broken ho toh cleaning ke liye)\n\n3️⃣ Pain Relief:\n• Paracetamol 500mg ya Ibuprofen 400mg\n\n🛡️ PRECAUTIONS:\n• Prabhavit area elevate rakho (pair uthao)\n• Tight kapde mat pehno\n• Warm moist cloth se comfort milta hai\n• Scratching MAT karo\n• Antibiotic poora course complete karo\n\n🚨 EMERGENCY — TURANT DOCTOR:\n• Fever develop ho\n• Redness tezi se spread ho\n• Severe pain ya pus\n• Kaafi bimaar feel ho"
+      ]
+    },
+    {
+      "tag": "impetigo",
+      "patterns": [
+        "impetigo", "ba-impetigo", "crusty sores", "honey crust skin", "yellow crust",
+        "contagious skin sore", "impetigo kya hai", "mouth ke paas chhale",
+        "bacterial sores", "what is impetigo", "impetigo treatment", "impetigo medicine",
+        "impetigo symptoms", "impetigo in children", "bachon mein skin infection"
+      ],
+      "responses": [
+        "🟡 IMPETIGO (BA-Impetigo) — MEDIUM RISK (Highly Contagious)\n\nKya hai: Highly contagious bacterial skin infection. Staphylococcus ya Streptococcus bacteria se hota hai. Bacchon mein zyaada common.\n\n📋 SYMPTOMS:\n• Red sores jo burst hoke ooze karti hain\n• Honey-colored (peeli) crusts — especially nose aur mouth ke paas\n• Itchy rash\n• Blisters jo phootte hain aur dry hote hain\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Mild / Localized Infection — Topical:\n• Mupirocin 2% ointment — din mein 3 baar, 5-7 din\n• Fusidic acid cream — 2-3 baar daily, 5-7 din\n(Lagane se pehle: warm water + mild soap se clean karein, crust gently remove karein)\n\n2️⃣ Moderate / Spreading — Oral Antibiotics:\n• Cephalexin (dose depends on age/weight)\n• Amoxicillin-Clavulanate\n• Dicloxacillin\n• Clindamycin (penicillin allergy ya MRSA concern pe)\nDuration: 5-7 din (severe pe 7-10 din)\n\n3️⃣ Pain Relief:\n• Paracetamol\n\n🛡️ PRECAUTIONS:\n• Nails chhote rakho, scratching mat karo\n• Towels, pillows share mat karo\n• Haath baar baar dhoye\n• Bachon ko school mat bhejo jab tak treat na ho\n• Lesions halke dhak do agar bachcha chhuta hai\n\n🚨 DOCTOR URGENTLY:\n• Fever ho\n• Redness jaldi spread ho\n• Aankhon ke aas paas swelling\n• Bachcha bahut chhota ho (<1 year)\n• 2-3 din mein koi improvement nahi"
+      ]
+    },
+    {
+      "tag": "ringworm",
+      "patterns": [
+        "ringworm", "ring worm", "fu-ringworm", "tinea corporis", "circular rash",
+        "ring shaped rash", "daad", "fungal ring", "gol chakkar rash", "daad ka ilaj",
+        "what is ringworm", "ringworm treatment", "ringworm medicine", "ringworm symptoms",
+        "ring worm kya hai", "daad kya hai", "daad treatment"
+      ],
+      "responses": [
+        "🟢 RINGWORM — Tinea Corporis (LOW RISK — Fungal)\n\nKya hai: Common fungal infection — yeh koi worm nahi hota! Dermatophyte fungus se hota hai. India mein bahut common, especially garmi aur barish mein.\n\n📋 SYMPTOMS:\n• Ring-shaped red rash with clear center\n• Scaly, itchy circular patches\n• Slightly raised aur red border\n• Multiple rings bhi ho sakte hain\n• Bahut zyaada itching\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Topical Antifungal (Main Treatment — mild cases):\nDin mein 2 baar lagao, 2-4 weeks tak:\n• Clotrimazole cream — Candid (Glenmark) ⭐\n• Ketoconazole cream — Nizral\n• Terbinafine cream — Lamisil\n• Sertaconazole cream — Onabet\n⚠️ Steroid combination creams (Betnovate-N, Quadriderm) AVOID — fungal worse karte hain!\n\n2️⃣ Oral Antifungal (Moderate / Recurrent):\n• Terbinafine 250mg — once daily, 2-4 weeks\n• Itraconazole 100mg — twice daily, 2-4 weeks\n(Only under medical supervision)\n\n🛡️ PRECAUTIONS:\n• Towels, kapde share mat karo\n• Skin clean aur dry rakho\n• Loose, breathable cotton kapde pehno\n• Treatment poora complete karo (healing ke 1 week baad bhi lagao)\n• Infected person se close contact avoid\n• Pets ko bhi check karwao (ringworm animals se bhi hota hai)\n\n🚨 DOCTOR SE MILEIN:\n• Rash tezi se spread ho raha ho\n• Multiple body areas affected\n• Recurrent infection\n• Severe itching ya pus"
+      ]
+    },
+    {
+      "tag": "athletes_foot",
+      "patterns": [
+        "athlete foot", "athletes foot", "fu-athlete", "tinea pedis", "foot fungus",
+        "itchy feet", "paon ki khujli", "paon mein fungus", "pairon mein khujli",
+        "feet peeling", "toes fungus", "what is athlete foot", "athlete foot treatment",
+        "athlete foot medicine", "paon ka fungal infection", "paon ki bimari"
+      ],
+      "responses": [
+        "🟢 ATHLETE'S FOOT — Tinea Pedis (LOW RISK — Fungal)\n\nKya hai: Paon mein common fungal infection, especially toes ke beech. Dermatophyte fungus se hota hai. Public showers, pools aur shared footwear se phailta hai.\n\n📋 SYMPTOMS:\n• Toes ke beech intense itching aur burning\n• Scaly, peeling ya cracking skin\n• Blisters jo itchy hain\n• Foot ke sole pe dry scaling (moccasin type)\n• Skin white ya macerated ho sakti hai\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Topical Antifungal Cream (Main Treatment):\nDin mein 2 baar, 2-4 weeks tak lagao:\n• Terbinafine 1% cream ⭐ (sabse effective)\n• Clotrimazole 1% cream\n• Luliconazole 1% cream (India mein popular)\n• Ketoconazole 2% cream\n• Sertaconazole cream\n\n2️⃣ Antifungal Dusting Powder (Daytime — moisture control):\n• Clotrimazole powder\n• Ketoconazole powder\n(Moisture kum karta hai, recurrence rokta hai)\n\n3️⃣ Severe/Recurring Cases — Oral (Doctor only):\n• Terbinafine 250mg — once daily, 1-2 weeks\n• Itraconazole 100mg — twice daily, 1-2 weeks\n\n3️⃣ If Cracked/Wet Skin:\n• Antifungal powder daytime use\n• Topical antibiotic (Mupirocin) if secondary bacterial infection\n\n🛡️ PRECAUTIONS:\n• Paon daily dhowe aur toes ke beech completely dry karo\n• Socks daily change karo — cotton preferred\n• Open/ventilated footwear pehno ghar mein bhi\n• Public showers mein sandals zaroor pehno\n• Towels share mat karo\n• Skin mat cheelo ya peel karo\n• Treatment 1 week extra lagao healing ke baad bhi\n\n🚨 DOCTOR URGENTLY:\n• Pus ya swelling ho\n• Diabetes ho aapko\n• Infection nails mein spread ho rahi ho\n• 2 weeks mein koi improvement nahi"
+      ]
+    },
+    {
+      "tag": "nail_fungus",
+      "patterns": [
+        "nail fungus", "fu-nail", "fungal nail", "onychomycosis", "yellow nail",
+        "thick nail", "brittle nail", "nail infection", "nakhun ka fungus",
+        "nakhun peele", "nakhun mote", "what is nail fungus", "nail fungus treatment",
+        "nail fungus medicine", "nakhun ka ilaj", "toenail fungus", "fingernail fungus"
+      ],
+      "responses": [
+        "🟢 NAIL FUNGUS — Onychomycosis (LOW RISK — Chronic Fungal)\n\nKya hai: Nails ka fungal infection. Dermatophytes se hota hai. Slow progress karta hai — months-years lagte hain. Stubborn infection hai!\n\n📋 SYMPTOMS:\n• Nails thickened, brittle ya ragged ho jaati hain\n• Yellow, brown ya white discoloration\n• Nail shape distorted\n• Nail nail bed se alag hone lagti hai\n• Possible pain ya odor\n• Fingernails ya toenails — dono affect ho sakte hain\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Oral Antifungal (Main Treatment — moderate/severe):\n• Terbinafine 250mg ⭐ (First-line)\n  - Fingernail: Once daily, 6 WEEKS\n  - Toenail: Once daily, 12 WEEKS\n  - Indian brands: Lamisil 250, Terbicip 250, Sebifin 250, Terbiface 250\n• Itraconazole 100mg (Alternative — Pulse therapy)\n  - 100mg twice daily, 1 week/month for 2-3 months\n  - Indian brands: Canditral, Itrasys, Sporanox\n\n2️⃣ Topical Nail Lacquer (Mild cases only):\n• Amorolfine nail lacquer (Loceryl) — once/twice weekly\n• Ciclopirox nail lacquer (Mycoster) — daily\nDuration: 3-6 months ya zyaada\n\n🛡️ PRECAUTIONS:\n• Nails chhoti aur trimmed rakho\n• Moisture-wicking socks pehno\n• Nail clippers share mat karo\n• Paon clean aur dry rakho\n• Footwear acha aur breathable use karo\n• Treatment POORA complete karo — beech mein band mat karo!\n• Nails dikhne mein theek ho jaayein — phir bhi 2-4 weeks aur lagao\n\n⚠️ YAAD RAKHO: Nail fungus BAHUT stubborn hota hai. Treatment mein 6-12 mahine lag sakte hain. Patience rakhein! Dermatologist se confirm diagnosis ke baad hi treatment start karein — liver function test bhi zaroori ho sakta hai Terbinafine ke saath."
+      ]
+    },
+    {
+      "tag": "chickenpox",
+      "patterns": [
+        "chickenpox", "chicken pox", "varicella", "vi-chickenpox", "choti mata",
+        "pox", "itchy blisters body", "blisters all over", "chechak", "choti mata kya hai",
+        "what is chickenpox", "chickenpox treatment", "chickenpox symptoms",
+        "chickenpox medicine", "varicella treatment", "chickenpox in adults"
+      ],
+      "responses": [
+        "🟡 CHICKENPOX — Varicella (MEDIUM RISK — Viral, Highly Contagious)\n\nKya hai: Varicella-Zoster Virus (VZV) se highly contagious viral infection. Ek baar hone ke baad virus body mein rehta hai aur baad mein Shingles ban sakta hai.\n\n📋 SYMPTOMS:\n• Itchy blister-like rash — pehle face/scalp pe, phir poore body pe\n• Red spots → blisters → crust banta hai (5-7 din mein)\n• Fever (100-102°F)\n• Fatigue aur body ache\n• Blisters alag stages mein hote hain ek saath\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Antiviral (Start Within 24-48 Hours of Rash):\n• Acyclovir 800mg — 5 baar daily, 7-10 din ⭐\n• Valacyclovir 1g — twice daily, 7 din\n• Famciclovir 500mg — 3 baar daily, 7 din\n(Adults aur immunocompromised mein zaroori — healthy bachon mein usually nahi dete)\n\n2️⃣ Itching Relief:\n• Calamine lotion — directly rash pe lagao\n• Antihistamine: Cetirizine (Cetzine) ya Chlorpheniramine\n• Oatmeal baths — soothing hota hai\n\n3️⃣ Fever/Pain:\n• Paracetamol (Crocin, Calpol) — safe\n• ⛔ ASPIRIN BILKUL MAT DO (especially bachon ko) — Reye's Syndrome ka risk!\n• ⛔ Ibuprofen bhi avoid karein jab tak doctor na bole\n\n🛡️ PRECAUTIONS:\n• Infected person ko isolate karo (10-14 din) — BAHUT contagious hai\n• Scratching MAT karo — scarring hogi aur infection badh sakta hai\n• Nails chhote rakho\n• Soft cotton kapde pehno\n• Khub paani piyo\n• Blisters pop MAT karo\n• School/office mat jao\n\n🛡️ PREVENTION:\n• Varicella vaccine bahut effective hai (2 doses)\n• Jo pehle nahi hua unhe especially vaccine lagwani chahiye\n\n🚨 ADULTS MEIN ZYAADA SERIOUS — Doctor se zaroor milein!"
+      ]
+    },
+    {
+      "tag": "shingles",
+      "patterns": [
+        "shingles", "herpes zoster", "vi-shingles", "zoster", "painful blisters one side",
+        "band of blisters", "nerve pain skin", "painful rash side body",
+        "shingles kya hai", "what is shingles", "shingles treatment", "shingles medicine",
+        "shingles symptoms", "herpes zoster treatment", "dardnak rash ek taraf"
+      ],
+      "responses": [
+        "🟡 SHINGLES — Herpes Zoster (MEDIUM RISK — Viral)\n\nKya hai: Chickenpox ke baad body mein soya hua Varicella-Zoster Virus (VZV) reactivate hota hai. Zyaadatar 50+ age, stress ya weak immunity mein hota hai.\n\n📋 SYMPTOMS:\n• Body ke ek TARAF painful burning/tingling sensation (nerve path pe)\n• Red rash jo blisters mein badal jaata hai\n• Band ya stripe of blisters — usually chest, back ya face pe\n• Intense pain — burning, stabbing ya shooting type\n• Fever aur fatigue\n• Sensitivity to touch\n• Sar dard (agar face pe ho)\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n⭐ SABSE ZAROORI: Antivirals 72 GHANTE KE ANDAR start karein!\n\n1️⃣ Antiviral Medicine (MUST START EARLY):\n• Acyclovir 800mg — 5 baar daily, 7-10 din ⭐\n• Valacyclovir 1000mg — 3 baar daily, 7 din\n• Famciclovir 500mg — 3 baar daily, 7 din\n(Jitna jaldi shuru karein utna better outcome!)\n\n2️⃣ Pain Management:\n• Mild: Paracetamol 500-1000mg\n• Moderate: Ibuprofen 400mg\n• Severe nerve pain (Postherpetic Neuralgia):\n  - Pregabalin (Lyrica)\n  - Gabapentin\n  - Amitriptyline (low dose)\n  (These are prescription medicines — doctor se lein)\n\n3️⃣ Topical Relief:\n• Calamine lotion — cooling effect ke liye\n• Cool moist cloth — blisters pe\n• Lidocaine patch (doctor prescribed)\n\n🛡️ PRECAUTIONS:\n• Rash khujlao mat — infection badh sakta hai\n• Blisters pop mat karo — contagious hain\n• Loose, soft cotton kapde\n• Immunocompromised (HIV, cancer patients) se door raho\n• Pregnant women se DOOR raho — unhe chickenpox ho sakta hai agar unhe pehle nahi hua\n\n🛡️ PREVENTION:\n• Shingrix vaccine (Recombinant Zoster Vaccine) — 50+ adults ke liye highly recommended\n• 2 doses, 2-6 months apart\n• 90%+ effective hai\n\n🚨 EMERGENCY — TURANT DOCTOR:\n• Rash aankhon ke paas ya andar ho\n• Severe ear pain ya hearing loss\n• Weakness ya paralysis\n• Confusion ya intense headache"
+      ]
+    },
+    {
+      "tag": "larva_migrans",
+      "patterns": [
+        "larva migrans", "cutaneous larva", "pa-cutaneous", "creeping eruption",
+        "hookworm skin", "wavy line rash", "moving rash", "rash jo hilta hai",
+        "sand ke baad rash", "beach rash", "what is larva migrans",
+        "larva migrans treatment", "larva migrans medicine", "creeping disease"
+      ],
+      "responses": [
+        "🟡 CUTANEOUS LARVA MIGRANS — (MEDIUM RISK — Parasitic)\n\nKya hai: Hookworm larvae (Ancylostoma braziliense) skin mein ghus jaate hain — usually contaminated soil ya sand pe nange paon chalne se. Larvae skin mein 'travel' karte hain, isliye 'creeping eruption' kehte hain.\n\n📋 SYMPTOMS:\n• Intensely itchy snake-like ya winding red track/line skin pe\n• Rash 2-3 cm per day move karta hai\n• Paon, buttocks, haath pe common\n• Redness aur swelling track ke saath\n• Severe itching — especially raat ko\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Oral Antiparasitic (Main Treatment):\n• Albendazole 400mg ⭐\n  - Once daily, 3-7 din\n  - Indian brand: Zentel\n• Ivermectin 200 mcg/kg ⭐\n  - Single dose\n  - Indian brand: Ivecop, Ivermec\n(Dono highly effective hain — doctor decide karega kaunsa)\n\n2️⃣ Itching Relief:\n• Topical steroid cream (Betamethasone) — itching ke liye\n• Antihistamine: Cetirizine (Cetzine)\n• Cool compress\n\n🛡️ PRECAUTIONS:\n• Beach ya soil pe nange paon MAT chalo\n• Sand pe baithe toh mat/towel use karo\n• Contaminated soil areas mein protective footwear pehno\n• Pets (dogs/cats) ko regular deworming karwao\n• Hands wash karo gardening ke baad\n\n✅ GOOD NEWS: Antiparasitic treatment se jaldi response milta hai! Rash kuch dino mein ruk jaata hai."
+      ]
+    },
+    {
+      "tag": "dermatofibroma",
+      "patterns": [
+        "dermatofibroma", "df", "fibroma", "hard skin bump", "firm bump skin",
+        "small nodule skin", "dermatofibroma kya hai", "what is dermatofibroma",
+        "hard lump skin", "firm lump leg", "brown bump skin"
+      ],
+      "responses": [
+        "🟢 DERMATOFIBROMA — LOW RISK (Benign)\n\nKya hai: Common benign (harmless) skin growth jo fibroblast cells se banta hai. Usually paon pe hota hai, kabhi kabhi arms pe bhi. Koi khatra nahi hota.\n\n📋 CHARACTERISTICS:\n• Small hard raised bump\n• Brown, pink ya red color\n• Diameter usually 0.5-1.5 cm\n• Dimples inward jab pinch karein (classic sign!)\n• Usually painless — thoda tender ho sakta hai\n• Slowly grow karta hai ya stable rehta hai\n\n💊 TREATMENT:\n• Usually koi treatment nahi chahiye — completely harmless\n• Agar discomfort ya cosmetic concern ho:\n  - Surgical excision (doctor se)\n  - Cryotherapy (liquid nitrogen)\n  - Note: Remove karne pe scar rehti hai\n\n🛡️ PRECAUTIONS:\n• Monitor karo agar rapidly change ho size ya color\n• Scratching ya picking avoid karo\n• Agar rapidly bade ho ya bleed kare — doctor se milein (biopsy se confirm)\n• No special care needed otherwise\n\n✅ REASSURANCE: Dermatofibroma HARMLESS hai aur cancer mein nahi badlata. Tension mat lo!"
+      ]
+    },
+    {
+      "tag": "vascular_lesion",
+      "patterns": [
+        "vascular lesion", "vasc", "hemangioma", "spider vein", "port wine stain",
+        "red birthmark", "blood vessel skin", "spider angioma", "cherry angioma",
+        "red spots skin", "vascular kya hai", "what is vascular lesion",
+        "hemangioma treatment", "red skin spots"
+      ],
+      "responses": [
+        "🟢 VASCULAR LESION — LOW RISK (Usually Benign)\n\nKya hai: Skin mein blood vessels ki abnormality. Zyaadatar completely harmless hote hain.\n\n📋 COMMON TYPES:\n• Hemangioma — red/purple benign tumor (common in babies, often fade with age)\n• Port-wine stain — flat dark birthmark (lifelong)\n• Spider angioma — small red spot with radiating vessels\n• Cherry angioma — bright red small dome-shaped spots (common in adults 30+)\n\n📋 SYMPTOMS:\n• Red, purple ya blue skin discoloration\n• Raised ya flat patches\n• Might blanch (white ho jaaye) when pressed\n\n💊 TREATMENT:\n• Usually koi treatment nahi chahiye — benign hain\n• Cosmetic removal ke liye:\n  - Pulsed Dye Laser (PDL) ⭐ — most effective for port wine, spider veins\n  - Nd:YAG Laser\n  - Cryotherapy\n  - Sclerotherapy (spider veins ke liye)\n  - Surgical excision\n\n🛡️ PRECAUTIONS:\n• Trauma ya injury se protect karo\n• Agar rapidly grow ya bleed kare — doctor se milein\n• Port wine stain mein underlying syndrome possible (Sturge-Weber) — doctor evaluate karega\n\n✅ NOTE: Cherry angioma (common red dots in adults) — completely harmless, age ke saath aate hain."
+      ]
+    },
+    {
+      "tag": "benign_keratosis",
+      "patterns": [
+        "keratosis", "bkl", "seborrheic keratosis", "age spot", "liver spot",
+        "waxy growth", "warty growth", "stuck on skin", "brown waxy patch",
+        "seborrheic keratosis kya hai", "what is keratosis", "keratosis treatment",
+        "age spots treatment", "old age skin spots", "budhaapa skin"
+      ],
+      "responses": [
+        "🟢 BENIGN KERATOSIS (Seborrheic Keratosis) — LOW RISK\n\nKya hai: Common non-cancerous growth jo age ke saath aata hai. 40+ mein bahut common. Genetics ka role hota hai.\n\n📋 SYMPTOMS:\n• Waxy, scaly, slightly raised growth\n• Tan to dark brown ya black color\n• 'Stuck on' appearance — jaise chipka hua ho\n• Surface rough ya warty lage\n• Size: few mm to several cm\n• Multiple spots ek saath ho sakte hain\n• Usually painless — kabhi kabhi itching\n\n💊 TREATMENT:\n• Usually koi treatment zaroori nahi — COMPLETELY BENIGN\n• Cosmetic reasons se remove karein:\n  - Cryotherapy (liquid nitrogen) ⭐ — most common\n  - Electrocautery\n  - Curettage (scraping)\n  - Laser removal\n  - Topical hydrogen peroxide 40% (Eskata) — newer option\n\n🛡️ PRECAUTIONS:\n• Scratching ya picking AVOID karo — infection ho sakti hai\n• Agar rapidly bade ho, bleed kare ya shape badal jaaye — doctor se milein biopsy ke liye\n• Sun protection helpful hai naye spots rokne ke liye\n\n✅ REASSURANCE: Seborrheic Keratosis CANCER nahi hai aur cancer banta bhi nahi. Bilkul harmless! Bas age ki nishani hai. 😊"
+      ]
+    },
+    {
+      "tag": "acne",
+      "patterns": [
+        "acne", "pimple", "pimples", "zit", "blackhead", "whitehead", "breakout",
+        "muhase", "dhabbe", "acne kya hai", "pimple kya hai", "what is acne",
+        "acne treatment", "pimple treatment", "acne medicine", "muhason ka ilaj",
+        "cystic acne", "acne on face", "acne problem", "face pe pimple"
+      ],
+      "responses": [
+        "🟢 ACNE (Acne Vulgaris) — LOW-MEDIUM RISK\n\nKya hai: Hair follicles ka oil aur dead skin cells se clog hona. Teenagers mein bahut common but adults ko bhi hota hai. Hormonal, stress aur diet factors involved.\n\n📋 TYPES:\n• Blackheads — open clogged pores (black color)\n• Whiteheads — closed clogged pores\n• Papules — small red tender bumps\n• Pustules — pus wale pimples\n• Cystic — large painful deep lumps (severe)\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Mild Acne (OTC available):\n• Benzoyl peroxide 2.5-5% wash/gel ⭐\n• Salicylic acid 2% face wash\n• Niacinamide moisturizer\n\n2️⃣ Moderate Acne (Prescription):\n• Topical: Adapalene 0.1% gel (Differin) ya Tretinoin cream\n• Topical antibiotic: Clindamycin 1% gel + Benzoyl peroxide\n• Azelaic acid 15-20% gel\n\n3️⃣ Severe/Cystic Acne (Prescription):\n• Oral antibiotics: Doxycycline 100mg ya Minocycline (3-6 months)\n• Oral Isotretinoin (Accutane/Sotret) — severe ke liye, doctor supervision zaroori\n• Hormonal (females): Oral contraceptives ya Spironolactone\n\n4️⃣ Indian OTC Brands:\n• Garnier Pure Active (Salicylic acid wash)\n• Himalaya AcneCare (mild)\n• Clean & Clear Advantage\n\n🛡️ PRECAUTIONS:\n• ⛔ Pimples POP/squeeze MAT karo — scarring hogi!\n• Din mein 2 baar gentle cleanser se face dhowe\n• Non-comedogenic moisturizer aur sunscreen use karo\n• Haath frequently face pe mat lagao\n• Pillowcase regularly change karo\n• Oily foods reduce karo (some people mein trigger)\n• Stress manage karo\n• Gentle exfoliation — harsh scrubs avoid\n\n⚠️ Severe ya persistent acne ke liye dermatologist se milein!"
+      ]
+    },
+    {
+      "tag": "eczema",
+      "patterns": [
+        "eczema", "atopic dermatitis", "dermatitis", "dry itchy skin", "atopic",
+        "skin inflammation chronic", "khujli wali dry skin", "eczema kya hai",
+        "what is eczema", "eczema treatment", "eczema medicine", "atopic dermatitis treatment",
+        "khujli dry rash", "eczema in children", "bachon mein eczema"
+      ],
+      "responses": [
+        "🟢 ECZEMA (Atopic Dermatitis) — LOW-MEDIUM RISK (Chronic)\n\nKya hai: Chronic inflammatory skin condition. Immune system overreaction se hoti hai. Genetic component hota hai — asthma ya hay fever wale families mein zyaada.\n\n📋 SYMPTOMS:\n• Dry, sensitive skin\n• Intense itching — raat ko aur bhi buri\n• Red to brownish-gray patches\n• Small raised bumps jo fluid weep kar sakte hain\n• Thickened, cracked ya scaly skin\n• Raw, swollen skin from scratching\n• Common areas: hands, feet, ankles, neck, inner elbows, behind knees\n\n📋 COMMON TRIGGERS:\n• Soaps, detergents, shampoos\n• Sweat ya heat\n• Stress\n• Dust mites, pet dander, pollen\n• Certain foods (bachon mein — eggs, milk, nuts)\n• Synthetic fabrics, wool\n• Cold/dry weather\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Moisturizing (MOST IMPORTANT — daily, 2-3 baar):\n• Ceramide-based moisturizers: CeraVe, Cetaphil ⭐\n• Paraffin-based emollients\n• Vaseline (petroleum jelly) — very effective, cheap\n• Apply within 3 min of bathing — 'soak and seal' method\n\n2️⃣ Topical Steroids (Flare-ups):\n• Mild: Hydrocortisone 1% cream (OTC available)\n• Moderate: Betamethasone valerate (prescription)\n• Sensitive areas (face): Desonide cream (prescription)\n⚠️ Long-term steroid use avoid karein\n\n3️⃣ Non-steroidal (Prescription):\n• Tacrolimus ointment (Protopic)\n• Pimecrolimus cream (Elidel)\n• Crisaborole ointment\n\n4️⃣ Severe cases (Biologic — Prescription only):\n• Dupilumab injection (Dupixent) — very effective for severe\n\n5️⃣ Itch Relief:\n• Antihistamine: Cetirizine (Cetzine) ya Loratadine — daytime\n• Hydroxyzine — nighttime (sedating, helps sleep)\n\n🛡️ PRECAUTIONS:\n• Triggers identify karein aur avoid karein\n• Lukewarm paani se nahao — hot water avoid\n• Gentle fragrance-free soap use karein\n• Cotton kapde pehno — synthetic avoid\n• Scratching minimize karo — nails chhote rakho\n• Air conditioning ya humidifier help karta hai\n• Stress management zaroori\n\n✅ Eczema ka permanent cure nahi hai but proper management se bahut better quality of life mil sakti hai!"
+      ]
+    },
+    {
+      "tag": "psoriasis",
+      "patterns": [
+        "psoriasis", "scaly plaques", "silver scales skin", "plaque psoriasis",
+        "psoriatic", "thick scaly patches", "psoriasis kya hai", "what is psoriasis",
+        "psoriasis treatment", "psoriasis medicine", "silver scaling skin",
+        "psoriasis symptoms", "psoriasis on scalp", "sir ka psoriasis"
+      ],
+      "responses": [
+        "🟢 PSORIASIS — LOW-MEDIUM RISK (Chronic Autoimmune)\n\nKya hai: Chronic autoimmune condition jisme skin cells bahut tezi se multiply hoti hain — normal 28-30 din ki bajaye 3-4 din mein. Silver scales wali red plaques banti hain.\n\n📋 SYMPTOMS:\n• Red patches covered with thick silvery-white scales\n• Dry, cracked skin jo bleed kar sakti hai\n• Itching, burning ya soreness\n• Thickened, pitted nails\n• Swollen aur stiff joints (Psoriatic Arthritis — 30% patients mein)\n• Common: elbows, knees, scalp, lower back\n\n📋 TRIGGERS:\n• Stress (bahut common trigger)\n• Skin injury (Koebner phenomenon)\n• Infections (especially strep throat)\n• Smoking aur alcohol\n• Certain medicines (lithium, beta-blockers)\n• Cold, dry weather\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Topical (Mild-Moderate):\n• Corticosteroid creams/ointments ⭐ — inflammation reduce\n• Vitamin D3 analogs: Calcipotriol (Daivonex)\n• Calcipotriol + Betamethasone (Daivobet) — combination\n• Coal tar preparations\n• Salicylic acid — scales remove karne ke liye\n• Topical retinoids: Tazarotene\n\n2️⃣ Phototherapy (Moderate):\n• Narrowband UVB phototherapy ⭐ — very effective\n• PUVA (Psoralen + UVA)\n\n3️⃣ Systemic (Moderate-Severe — Prescription only):\n• Methotrexate tablets (weekly)\n• Cyclosporine\n• Acitretin (retinoid)\n\n4️⃣ Biologics (Severe — Injection):\n• TNF-alpha inhibitors: Adalimumab (Humira), Etanercept\n• IL-17 inhibitors: Secukinumab (Cosentyx)\n• IL-23 inhibitors: Risankizumab (Skyrizi)\n\n🛡️ PRECAUTIONS:\n• Stress management — meditation, yoga\n• Smoking band karo — triggers psoriasis\n• Alcohol avoid\n• Skin injury se bachao — bhi trigger kar sakta hai\n• Daily moisturizing — scalp ke liye coconut oil helpful\n• Regular follow-up with dermatologist\n• Joints check karwao — psoriatic arthritis pe dhyan do\n\n⚠️ Psoriasis chronic hai — regular treatment aur lifestyle changes se manage ho sakta hai!"
+      ]
+    },
+    {
+      "tag": "rosacea",
+      "patterns": [
+        "rosacea", "facial redness", "red face", "flushing face", "red nose",
+        "cheeks redness chronic", "face pe lali", "rosacea kya hai",
+        "what is rosacea", "rosacea treatment", "rosacea medicine",
+        "rosacea symptoms", "face ka laal hona", "chehra laal rehna"
+      ],
+      "responses": [
+        "🟢 ROSACEA — LOW RISK (Chronic Facial Condition)\n\nKya hai: Common chronic skin condition causing facial redness. Fair skin wale aur 30-50 age mein zyaada common. Cause puri tarah clear nahi hai — genetics, immune response aur Demodex mites ka role.\n\n📋 SUBTYPES & SYMPTOMS:\n• Erythematotelangiectatic: Redness + visible blood vessels\n• Papulopustular: Acne-like bumps + redness\n• Phymatous: Skin thickening — especially nose (Rhinophyma)\n• Ocular: Eye irritation, dry eyes\n\nCommon symptoms:\n• Facial redness — cheeks, nose, forehead mein\n• Visible small blood vessels (telangiectasia)\n• Red bumps (acne jaisi but without blackheads)\n• Burning ya stinging feel\n• Eye irritation\n\n📋 COMMON TRIGGERS:\n• Hot drinks, spicy food, alcohol\n• Sun exposure ⭐ (bahut common trigger)\n• Exercise, hot weather\n• Stress\n• Certain skincare products\n• Cold wind\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Topical (First-line):\n• Metronidazole 0.75-1% gel/cream ⭐ (Rozex) — twice daily\n• Azelaic acid 15-20% gel (Finacea)\n• Ivermectin 1% cream (Soolantra) — for inflammatory type\n• Brimonidine 0.33% gel — redness ke liye (Mirvaso)\n\n2️⃣ Oral (Moderate-Severe):\n• Doxycycline 40-100mg daily (modified release) ⭐\n• Minocycline\n\n3️⃣ Procedures:\n• Pulsed Dye Laser — visible blood vessels ke liye\n• IPL (Intense Pulsed Light) — redness ke liye\n• CO2 laser — rhinophyma ke liye\n\n🛡️ PRECAUTIONS:\n• Personal triggers identify karein aur avoid karein (diary rakhein)\n• SPF 30+ sunscreen DAILY — broad spectrum ⭐\n• Gentle fragrance-free skincare only\n• No harsh scrubs ya exfoliants\n• Lukewarm paani use karein\n• Zinc-based sunscreens better tolerated\n• Makeup: green-tinted primer redness hide karta hai\n\n⚠️ Rosacea ka cure nahi hai but treatment se bahut control ho sakta hai!"
+      ]
+    },
+    {
+      "tag": "scabies",
+      "patterns": [
+        "scabies", "khujli mite", "intense itch night", "burrow marks skin",
+        "mite infestation", "sarcoptes", "scabies kya hai", "what is scabies",
+        "scabies treatment", "scabies medicine", "scabies symptoms",
+        "raat ko khujli", "night itching skin", "khujli jo raat ko bhari ho"
+      ],
+      "responses": [
+        "🟡 SCABIES — MEDIUM RISK (Highly Contagious — Parasitic)\n\nKya hai: Sarcoptes scabiei mite skin mein burrow karke eggs deta hai. Iska allergic reaction intense itching cause karta hai. Direct skin contact se bahut tezi se phailta hai.\n\n📋 SYMPTOMS:\n• Intense itching — especially raat ko BAHUT BURA ⭐\n• Thin, irregular burrow tracks skin pe (tiny S-shaped lines)\n• Small blisters ya sores\n• Pimple-like rash\n• Common areas: wrists, between fingers, waistline, genitals, armpits, buttocks\n• Babies mein: face, scalp, palms, soles bhi\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n⭐ SABSE IMPORTANT: GHAR KE SABHI LOG ek saath treat karein!\n\n1️⃣ Main Treatment — Topical Scabicide:\n• Permethrin 5% cream ⭐ (FIRST-LINE)\n  - Poore body pe lagao (neck se neeche) — 8-14 ghante baad dho lo\n  - 1 week baad repeat\n  - Indian brands: Kwellada, Scabper cream\n• Benzyl benzoate 25% lotion (alternative)\n  - 2-3 consecutive nights apply karein\n\n2️⃣ Oral (Severe ya Crusted Scabies):\n• Ivermectin 200 mcg/kg body weight\n  - Single dose, 2 weeks baad repeat\n  - Indian brands: Ivecop, Ivermec\n\n3️⃣ Itching Relief (Symptom management):\n• Antihistamine: Cetirizine (Cetzine) 10mg\n• Hydrocortisone cream (short term — itching ke liye)\n• Note: Itching treatment ke 2-4 weeks baad bhi ho sakti hai — allergic reaction ka part hai\n\n🛡️ PRECAUTIONS:\n• GHAR KE SABHI MEMBERS ek saath treat karein — symptoms na ho fir bhi!\n• Sabhi kapde, bedding, towels hot water mein dhoye (60°C+)\n• Jo hot wash nahi ho sake — plastic bag mein 72 hours seal karein\n• Infected person se direct skin contact avoid\n• Kapde ya bedding share mat karo\n• Ghar ke furniture vacuum karein\n\n⚠️ Scabies khud se theek nahi hoti — treatment zaroor karein aur DOCTOR se milein!"
+      ]
+    },
+    {
+      "tag": "warts",
+      "patterns": [
+        "wart", "warts", "verruca", "plantar wart", "common wart", "hpv skin wart",
+        "viral wart", "foot wart", "masso", "mascchha", "what is wart",
+        "wart treatment", "wart medicine", "wart remove kaise karein",
+        "wart removal", "hath pe wart", "paon pe wart"
+      ],
+      "responses": [
+        "🟢 WARTS — LOW RISK (Viral — HPV)\n\nKya hai: Human Papillomavirus (HPV) se non-cancerous skin growths. Different types ke HPV different types ke warts cause karte hain. Direct contact ya contaminated surface se phailte hain.\n\n📋 TYPES:\n• Common warts — rough grainy bumps, usually hands/fingers\n• Plantar warts — foot ke sole pe hard growths, chalne mein dard\n• Flat warts — small flat-topped, face ya legs pe\n• Filiform warts — finger-like projections, face pe\n• Periungual warts — nail ke aas paas\n\n📋 SYMPTOMS:\n• Rough, grainy skin growth\n• Flesh-colored, white, pink ya tan\n• Black pinpoints (clotted blood vessels) — common warts mein\n• Plantar warts walking mein pain\n• Single ya cluster mein\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Topical (First-line for small warts):\n• Salicylic acid 15-40% solution/plaster ⭐\n  - Daily lagao after soaking (pumice stone se gently file karein)\n  - Weeks-months lagte hain\n  - Indian brands: Duofilm, Warts-Off\n• Silver nitrate stick (doctor applies)\n\n2️⃣ Cryotherapy (Doctor procedure):\n• Liquid nitrogen se freeze karna ⭐\n• Most common clinical treatment\n• Multiple sessions may be needed\n\n3️⃣ Minor Procedures (Doctor):\n• Curettage (scraping)\n• Electrosurgery\n• Laser removal (CO2 ya Nd:YAG)\n• Immunotherapy (Imiquimod cream — Aldara)\n\n4️⃣ Home Care Note:\n• Duct tape method — limited evidence but some find helpful\n• OTC Salicylic acid: W-Treat, Warts-Off\n\n🛡️ PRECAUTIONS:\n• Warts ko touch mat karo — phailte hain\n• Apna hi wart touch karne ke baad haath dhoye (autoinoculation se dusri jagah bhi ho sakta hai)\n• Public showers mein sandals zaroor pehno\n• Apne towels ya razors share mat karo\n• Immunocompromised logon mein zyaada stubborn hote hain\n\n✅ NOTE: Kai warts 1-2 saal mein khud resolve ho jaate hain! Patience rakhein."
+      ]
+    },
+    {
+      "tag": "hives",
+      "patterns": [
+        "hives", "urticaria", "allergic rash itchy", "itchy welts", "raised itchy bumps",
+        "nettle rash", "skin allergy", "pitti", "urticaria kya hai", "what is hives",
+        "hives treatment", "allergic skin reaction", "khujli wale ubhre dabbe",
+        "suddenly rash", "rash jaldi aaya", "allergy rash"
+      ],
+      "responses": [
+        "🟡 URTICARIA (Hives / Pitti) — LOW-MEDIUM RISK\n\nKya hai: Allergic ya other triggers se skin pe itchy raised welts/wheals. Histamine release hota hai mast cells se. Acute (6 weeks tak) ya chronic (6 weeks se zyaada) ho sakta hai.\n\n📋 SYMPTOMS:\n• Raised itchy bumps — red, white ya skin-colored\n• Welts jo size mein vary karte hain\n• Quickly appear aur disappear karte hain (hours mein)\n• Burning ya stinging sensation\n• Blanch karte hain jab press karein\n• Body ke kisi bhi jagah ho sakte hain\n\n📋 COMMON TRIGGERS:\n• Foods: Nuts, shellfish, eggs, milk, strawberries\n• Medicines: Aspirin, NSAIDs, antibiotics (penicillin)\n• Insect stings ya bites\n• Latex\n• Viral infections\n• Stress ya anxiety\n• Cold ya heat exposure (physical urticaria)\n• Exercise\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Antihistamines (First-line):\n• Non-sedating (preferred daytime):\n  - Cetirizine 10mg (Cetzine, Alerid) ⭐ — once daily\n  - Fexofenadine 120-180mg (Allegra)\n  - Loratadine 10mg (Lorfast)\n• Sedating (nighttime ya severe itching):\n  - Hydroxyzine 25mg (Atarax)\n  - Chlorpheniramine (Polaramine)\n\n2️⃣ Severe/Refractory Cases:\n• Oral steroids (Prednisolone) — short course (5-7 din)\n• H2 blockers: Ranitidine ya Famotidine — combination mein\n• Omalizumab injection (Xolair) — chronic urticaria ke liye\n\n3️⃣ Topical:\n• Calamine lotion — cooling relief\n• Cool compress\n\n🛡️ PRECAUTIONS:\n• TRIGGER identify karein aur completely avoid karein\n• Food diary rakhein\n• Aspirin aur NSAIDs avoid karein (common trigger)\n• Tight kapde avoid karein\n• Cool environment mein rahein\n• Stress manage karein\n\n🚨 EMERGENCY — TURANT 108 CALL KAREIN:\n• Throat swelling ya breathing difficulty\n• Tongue swelling\n• Dizziness ya fainting\n• Rapid heartbeat\n(Yeh anaphylaxis ke signs hain — life-threatening!)"
+      ]
+    },
+    {
+      "tag": "vitiligo",
+      "patterns": [
+        "vitiligo", "white patches skin", "depigmentation", "loss of skin color",
+        "white spots skin", "leucoderma", "safed dabbe", "vitiligo kya hai",
+        "what is vitiligo", "vitiligo treatment", "vitiligo medicine",
+        "safed dabbe ka ilaj", "skin ka rang jaana", "rang hatna skin"
+      ],
+      "responses": [
+        "🟢 VITILIGO — LOW RISK (Autoimmune — Cosmetic Impact)\n\nKya hai: Autoimmune condition jisme body ke melanocytes (pigment-making cells) destroy ho jaate hain, causing white patches. Contagious NAHI hai — koi chhune se nahi phailta!\n\n📋 SYMPTOMS:\n• Patchy loss of skin color — white ya milky patches\n• Depigmented patches jo gradually spread ho sakte hain\n• Hair bhi white ho sakti hai affected areas mein\n• Common areas: face, hands, arms, lips, around eyes, genitals\n• Koebner phenomenon — skin injury pe naye patches\n\n💊 TREATMENT — DOCTOR PRESCRIBED:\n\n1️⃣ Topical (Limited vitiligo — first-line):\n• Topical corticosteroids ⭐ (pigment restore karne ke liye)\n  - Mometasone furoate cream\n  - Betamethasone\n• Topical calcineurin inhibitors:\n  - Tacrolimus 0.1% ointment (Protopic) — face aur children ke liye better\n  - Pimecrolimus cream\n• JAK Inhibitors (New — very promising):\n  - Ruxolitinib 1.5% cream (Opzelura) ⭐⭐ — FDA approved 2022\n\n2️⃣ Phototherapy (Widespread vitiligo):\n• Narrowband UVB phototherapy ⭐ — most effective\n  - 2-3 sessions per week, months tak\n• Excimer laser (focused UVB for small areas)\n• PUVA therapy\n\n3️⃣ Surgical (Stable vitiligo — no new patches 1+ year):\n• Split-thickness skin grafting\n• Melanocyte transplantation\n• Suction blister grafting\n\n4️⃣ Depigmentation (Extensive vitiligo >50% body):\n• Monobenzone cream — remaining normal skin bhi depigment karna (last resort)\n\n🛡️ PRECAUTIONS:\n• SPF 50+ sunscreen DAILY — depigmented areas sunburn easily ⭐\n• Sun exposure controlled — kuch UV helpful ho sakta hai treatment mein\n• Skin injury avoid — Koebner phenomenon\n• Waterproof camouflage cosmetics available (Dermablend, Covermark)\n• Psychological support important hai\n• Vitiligo support groups join karein\n\n✅ IMPORTANT: Vitiligo CONTAGIOUS NAHI HAI! Kisi se share nahi hota. Aur yeh health ke liye harmful nahi hai — sirf cosmetic concern hai."
+      ]
+    },
+    {
+      "tag": "sunburn",
+      "patterns": [
+        "sunburn", "sun burn", "burnt from sun", "red skin sun", "sun damage skin",
+        "blistering from sun", "uv damage skin", "dhoop se jalna", "dhoop mein jal gaya",
+        "what is sunburn", "sunburn treatment", "sunburn relief",
+        "sunburn kya karein", "sunburn se raahat"
+      ],
+      "responses": [
+        "🟢 SUNBURN — LOW-MEDIUM RISK\n\nKya hai: UV radiation (sun ya tanning bed) se skin damage. UVB rays skin cells ka DNA damage karte hain. Koi bhi skin type sunburn get kar sakta hai!\n\n📋 SYMPTOMS:\n• Red, warm, painful skin (4-6 ghante baad peak)\n• Swelling\n• Blistering (severe sunburn)\n• Peeling skin (3-5 din baad)\n• Headache, fever, nausea (sunstroke ke signs)\n• Fatigue aur chills\n\n💊 IMMEDIATE TREATMENT:\n\n1️⃣ Pehle karo:\n• Turant sun se bahar aao aur shade mein jao ⭐\n• Cool (NOT ice cold) water ya moist cloth — 10-15 min\n• Do NOT pop blisters — infection ka risk\n\n2️⃣ Pain/Inflammation:\n• Ibuprofen 400mg (Brufen) ⭐ — pain + inflammation dono ke liye\n  - Start JALDI — pehle 24 ghante mein\n• Paracetamol 500-1000mg (Crocin) — pain ke liye\n\n3️⃣ Soothing Topicals:\n• Aloe vera gel ⭐ — cooling aur healing (fresh gel ya pure gel, alcohol-free)\n• Calamine lotion — itching aur cooling\n• Moisturizing lotion (fragrance-free): CeraVe, Cetaphil\n• After-sun lotion: Lacto Calamine, Aveeno\n\n4️⃣ Hydration:\n• Khub paani piyo — dehydration hoti hai\n• ORS (electrolytes) if feeling very unwell\n\n🛡️ PREVENTION (MOST IMPORTANT):\n• SPF 30-50+ broad spectrum sunscreen ⭐\n  - 30 min pehle lagao, har 2 ghante mein reapply\n  - Indian brands: Neutrogena Ultra Sheer, Lotus Safe Sun, Lakme Sun Expert\n• Protective clothing: full sleeves, hat, UV sunglasses\n• Peak sun hours avoid: 10am-4pm\n• No tanning beds — EVER\n• Sunscreen + moisturizer = daily routine\n\n🚨 DOCTOR URGENTLY:\n• Fever 38.5°C se zyaada\n• Severe widespread blistering\n• Confusion ya fainting\n• Extreme pain jo OTC medicine se nahi ja raha"
+      ]
+    },
+    {
+      "tag": "when_to_see_doctor",
+      "patterns": [
+        "when to see doctor", "doctor kab jaana chahiye", "when to visit dermatologist",
+        "doctor kab milna chahiye", "kab doctor ke paas jaana hai",
+        "should i see a doctor", "serious skin problem", "skin emergency",
+        "when to go hospital", "refer kab karein", "specialist kab chahiye",
+        "urgent skin care", "skin problem serious hai"
+      ],
+      "responses": [
+        "🏥 DOCTOR SE KAB MILEIN — COMPLETE GUIDE\n\n🚨 EMERGENCY — TURANT 108 CALL YA HOSPITAL JAAO:\n• Throat swelling ya breathing difficulty (anaphylaxis)\n• Skin rapidly black ya dark purple ho raha ho\n• Widespread painful blistering — large areas pe\n• High fever ke saath severe skin symptoms\n• Redness + red streaks wound se phail rahi ho\n• Confusion + rash ek saath\n\n⚠️ SAME DAY / NEXT DAY DOCTOR:\n• Mole rapidly change ho raha ho (ABCDE rule)\n• Wound 2 weeks mein heal nahi hua\n• Shingles suspected — 72 ghante mein antiviral start hona chahiye!\n• Skin infection rapidly spread ho rahi ho\n• High fever ke saath skin infection\n• Insect bite infected lag rahi ho\n\n📅 1-2 WEEK MEIN APPOINTMENT LO:\n• New suspicious mole ya growth\n• Rash jo 2 weeks se zyaada hai\n• Recurring skin infections\n• Chronic itching without obvious cause\n• Acne jo OTC se control nahi ho raha\n• Eczema ya psoriasis flare-up\n\n✅ MONITOR KAREIN (Regular check kaafi):\n• Seborrheic keratosis (age spots)\n• Common moles jo stable hain\n• Mild acne jo manage ho raha hai\n• Mild dandruff\n\nYaad rakho: Skin problems mein early diagnosis = better outcome! Doctor se milne mein hesitate mat karo. 🙏"
+      ]
+    },
+    {
+      "tag": "prevention",
+      "patterns": [
+        "skin care tips", "prevention", "skin protect kaise karein", "skin healthy kaise rakhe",
+        "skin disease prevent", "sunscreen", "skin care routine",
+        "skin healthy tips", "skin ki dekhbhal", "sun protection",
+        "skin care advice", "prevent skin disease", "skin bachao"
+      ],
+      "responses": [
+        "🛡️ SKIN DISEASE PREVENTION — COMPLETE GUIDE\n\n☀️ SUN PROTECTION (Sabse Important):\n• SPF 30+ ya 50+ broad spectrum sunscreen DAILY ⭐\n• Har 2 ghante mein reapply (swimming/sweating ke baad bhi)\n• 10am-4pm pe sun exposure minimize karein\n• UV protective clothing, hat, sunglasses\n• No tanning beds — EVER\n• Even cloudy days mein sunscreen lagaao (80% UV clouds ke through aata hai)\n\n🧼 HYGIENE:\n• Haath baar baar dhove — soap + paani, 20 seconds\n• Paseena aane ke baad nahao\n• Socks/underwear daily change karein\n• Personal items share mat karo (towels, razors, nail clippers)\n• Public showers mein sandals pehno\n\n💧 SKIN CARE:\n• Moisturize daily — especially nahane ke baad\n• Gentle fragrance-free products use karein\n• Harsh scrubs avoid karein\n• Adequate paani piyo — hydration skin dikhati hai\n• Skin cuts/wounds turant clean karein aur cover karein\n\n🥗 HEALTHY LIFESTYLE:\n• Balanced diet — vitamins A, C, E, zinc, omega-3\n• Fruits, vegetables, nuts, fish zyaada khaao\n• Smoking band karo — skin ka dushman hai!\n• Alcohol limit karein\n• Adequate sleep — 7-8 ghante — skin repairs during sleep\n• Stress management — meditation, exercise, yoga\n\n🔍 REGULAR CHECKS:\n• Monthly self-skin examination karein (moles, new growths)\n• Annual dermatologist visit — especially 40+ age pe\n• Pets ki regular deworming — ringworm prevent karta hai\n• Tight shoes avoid karein — nail fungus prevent\n\n💊 VACCINES:\n• Chickenpox vaccine (Varicella) — highly recommended\n• Shingles vaccine (Shingrix) — 50+ adults ke liye\n• HPV vaccine — warts prevent karta hai"
+      ]
+    },
+    {
+      "tag": "emergency_signs",
+      "patterns": [
+        "emergency skin", "serious skin signs", "skin emergency warning",
+        "dangerous skin symptoms", "skin red flags", "warning signs skin",
+        "skin critical", "when is skin serious", "life threatening skin",
+        "skin problem serious kab hota hai"
+      ],
+      "responses": [
+        "🚨 SKIN EMERGENCY WARNING SIGNS\n\n⛔ TURANT 108 CALL KAREIN / HOSPITAL JAAO:\n\n1. Throat swelling + rash = ANAPHYLAXIS\n   (Lips, tongue, throat swell raha ho)\n\n2. Widespread painful rash + blistering over large area\n   (Could be: Stevens-Johnson Syndrome)\n\n3. Black ya dark purple skin + severe pain\n   (Could be: Necrotizing Fasciitis — skin-eating bacteria)\n\n4. High fever + rapidly spreading red skin\n   (Could be: Cellulitis spreading to blood — Sepsis)\n\n5. Confusion + headache + skin rash\n   (Could be: Meningococcal meningitis)\n\n6. Rash near/inside eyes\n   (Could be: Ocular Shingles — vision loss risk)\n\n7. Breathing difficulty + hives\n   (Severe allergic reaction)\n\n⚠️ URGENT — SAME DAY DOCTOR:\n• Wound se red streaks phail rahi hain (blood poisoning)\n• Skin infection mein pus + severe pain + fever\n• Rash + joint pain + fever ek saath\n• Mole jo achanak bahut bada ho gaya ya bleed kiya\n• Burns jo bade area mein hain\n\n💡 YAAD RAKHEIN:\n'Agar shak ho — DOCTOR KE PAAS JAO'\nSkin problems mein early treatment = better outcomes!"
+      ]
+    },
+    {
+      "tag": "how_it_works",
+      "patterns": [
+        "how does skinscan work", "how does ai work", "app kaise kaam karta hai",
+        "model kaise detect karta hai", "mobilenetv2", "model accuracy",
+        "how accurate is model", "84 percent accuracy", "ai kaise detect karta hai",
+        "skin scan kya hai", "what is skinscan", "app ke baare mein"
+      ],
+      "responses": [
+        "🤖 SKINSCAN AI — KAISE KAAM KARTA HAI\n\n📸 STEP 1 — IMAGE CAPTURE:\nRPi Camera Module ya file upload se skin ka photo leta hai.\n\n🧠 STEP 2 — AI ANALYSIS:\n• MobileNetV2 CNN (Convolutional Neural Network) use hota hai\n• Image resize hota hai 224×224 pixels mein\n• HAM10000 + DermNet dataset pe trained\n\n🎯 STEP 3 — PREDICTION:\n• Model 16 disease classes ke liye probability calculate karta hai\n• Sabse high probability = predicted disease\n• Confidence score bhi deta hai\n\n⚠️ STEP 4 — RISK ASSESSMENT:\n• High Risk: Melanoma, BCC, Actinic Keratosis\n• Medium Risk: Cellulitis, Impetigo, Chickenpox, Shingles, Larva Migrans\n• Low Risk: Mole, Keratosis, Dermatofibroma, Vascular, Fungal infections\n\n💾 STEP 5 — SAVE:\nResult MySQL database mein save hota hai patient records ke saath.\n\n📊 MODEL DETAILS:\n• Architecture: MobileNetV2 (Transfer Learning)\n• Accuracy: ~84% on test set\n• Classes: 16 skin disease categories\n• Input: 224×224 RGB image\n• Hardware: Raspberry Pi 4B pe bhi run karta hai!\n\n⚠️ DISCLAIMER: Yeh AI screening tool hai — final diagnosis ke liye qualified dermatologist se milein!"
+      ]
+    },
+    {
+      "tag": "general_help",
+      "patterns": [
+        "help", "kya pooch sakta hoon", "what can you do", "kya bata sakte ho",
+        "skin problem hai", "help me", "what do you know", "kya jaante ho",
+        "mujhe help chahiye", "skin disease list", "kaunsi bimari jaante ho"
+      ],
+      "responses": [
+        "🩺 Main aapki kaise help kar sakta hoon?\n\nMain in topics pe detailed information de sakta hoon:\n\n🔴 HIGH RISK (Cancer):\n• Melanoma • Basal Cell Carcinoma • Actinic Keratosis\n\n🟡 MEDIUM RISK:\n• Cellulitis • Impetigo • Chickenpox • Shingles • Larva Migrans • Scabies\n\n🟢 LOW RISK — Fungal:\n• Ringworm • Athlete's Foot • Nail Fungus\n\n🟢 LOW RISK — Benign:\n• Mole (Nevus) • Dermatofibroma • Vascular Lesion • Seborrheic Keratosis\n\n🟢 LOW RISK — Common:\n• Acne • Eczema • Psoriasis • Rosacea • Hives • Vitiligo • Sunburn • Warts\n\n📚 GENERAL INFO:\n• Prevention tips\n• When to see a doctor\n• Emergency warning signs\n• How SkinScan AI works\n\nBas type karein — koi bhi disease ka naam, symptoms, treatment ya precaution! 😊"
+      ]
+    }
+  ]
+}
